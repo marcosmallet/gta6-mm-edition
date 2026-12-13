@@ -1,0 +1,1 @@
+Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object { $_.ExecutablePath -eq "$PSScriptRoot\..\.venv\Scripts\python.exe" -or $_.ExecutablePath -eq (Join-Path (Split-Path $PSScriptRoot) '.venv\Scripts\python.exe') } | Where-Object { $_.CommandLine -like '*uvicorn backend.main:app --host 127.0.0.1 --port 8765*' } | ForEach-Object {Stop-Process -Id $_.ProcessId}

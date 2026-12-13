@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>M&amp;M · Rádio e celular</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="art.js"></script>
+    <script defer src="studio.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong><span>〽</span> M&amp;M <small>Texture Studio</small></strong>
+      <div class="local">● &nbsp; Somente no PC</div>
+    </header>
+    <main>
+      <nav aria-label="Coleção">
+        <button id="fm">01 &nbsp; M&amp;M FM</button
+        ><button id="phone">02 &nbsp; M&amp;M Phone</button>
+      </nav>
+      <div class="layout">
+        <section class="stage">
+          <div class="meta">
+            <span id="kind"></span><span>M&amp;M TEST 001</span>
+          </div>
+          <div id="sleeve">
+            <canvas
+              id="cover"
+              width="1024"
+              height="1024"
+              aria-label="Capa sintética"
+            ></canvas>
+          </div>
+          <div id="frame" hidden>
+            <canvas
+              id="wall"
+              width="1080"
+              height="2160"
+              aria-label="Papel de parede sintético"
+            ></canvas>
+            <div id="clock">18:24</div>
+            <div id="apps" hidden></div>
+          </div>
+          <div id="transport">
+            <button id="back" aria-label="Faixa anterior">◀</button
+            ><button id="play">Ouvir</button
+            ><button id="next" aria-label="Próxima faixa">▶</button>
+            <input
+              id="seek"
+              type="range"
+              min="0"
+              max="16"
+              step=".1"
+              value="0"
+              aria-label="Posição na faixa"
+            /><output id="time">0:00</output>
+          </div>
+          <div id="screens" hidden>
+            <button id="lock">Bloqueio</button><button id="home">Início</button
+            ><button id="clean">Só arte</button>
+          </div>
+        </section>
+        <section class="tools">
+          <p id="eyebrow"></p>
+          <h1 id="title"></h1>
+          <p id="desc"></p>
+          <div id="list"></div>
+          <div id="samples">
+            <canvas
+              width="128"
+              height="128"
+              id="small"
+              aria-label="Capa em 128 pixels"
+            ></canvas
+            ><canvas
+              width="48"
+              height="48"
+              id="tiny"
+              aria-label="Capa em 48 pixels"
+            ></canvas>
+            <p>
+              <b>Teste de legibilidade</b><br />128 × 128 e 48 × 48 px<br />Recorte
+              central
+            </p>
+          </div>
+          <div id="formats" hidden>
+            <label for="ratio">Formato da prévia</label
+            ><select id="ratio">
+              <option value="2160">1:2 · 1080 × 2160</option>
+              <option value="1920">9:16 · 1080 × 1920</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button id="png"></button><button id="wav">Baixar faixa WAV</button>
+          </div>
+          <p id="notice" role="status"></p>
+        </section>
+      </div>
+      <footer>
+        Arte e música de teste geradas no navegador. Sem fotos pessoais, sem
+        envio de dados e sem instalação no console. Compatibilidade com GTA VI
+        01.002.002 pendente.
+      </footer>
+    </main>
+  </body>
+</html>

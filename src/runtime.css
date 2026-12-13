@@ -1,0 +1,225 @@
+.rtGrid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(305px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.rtGrid section {
+  min-width: 0;
+  margin: 0;
+}
+.rtMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 7%;
+  margin-top: 18px;
+}
+.rt small,
+.registry small,
+.rt code,
+.registry code {
+  display: block;
+  color: var(--muted);
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+.rtTag,
+.rtPass,
+.rtLinks,
+.rtOptions,
+.rtArt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.rtTag {
+  color: #eab984;
+  font-size: 13px;
+}
+.rtPass {
+  color: #79e6bd;
+  flex-wrap: nowrap;
+  margin-top: 12px;
+}
+.rtPass svg {
+  flex-shrink: 0;
+}
+.rtDownload {
+  font-size: 13px;
+  padding: 8px 10px;
+}
+.rtLocal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.rtLocal strong {
+  font-size: 13px;
+  color: #d4befd;
+}
+.rtCriteria {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.rtCriteria h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.rtCriteria dl {
+  margin: 5px 0 0;
+}
+.rtCriteria dl > div {
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+}
+.rtCriteria dt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-weight: 600;
+  gap: 6px;
+}
+.rtCriteria dd {
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 5px 0 0;
+  color: var(--muted);
+}
+.rtState {
+  font-size: 12px;
+  background: #303144;
+  color: #d1cee0;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.rtState.verified {
+  color: #80e4cd;
+  background: #173731;
+}
+.rtState.missing {
+  color: #ffd2a5;
+  background: #483329;
+}
+.rtState.incompatible {
+  color: #ffb0c1;
+  background: #492638;
+}
+.rtResult {
+  padding: 15px;
+  border: 1px solid #2c504b;
+  border-radius: 12px;
+  background: #131e24;
+}
+.rtResult .rtPass {
+  font-weight: 650;
+  margin: 0;
+}
+.rtResult p {
+  font-size: 13px;
+  color: #c3cdcf;
+  margin: 10px 0;
+}
+.rtResult details {
+  margin: 12px 0 0;
+}
+.rtResult ol {
+  padding: 0 0 0 20px;
+  margin: 0;
+  font-size: 13px;
+}
+.rtResult li {
+  margin-top: 14px;
+}
+.rtResult code {
+  font-size: 12px;
+}
+.rtLinks,
+.rtOptions {
+  margin-top: 18px;
+}
+.rtOptions button,
+.rtLinks a,
+.rtLinks button,
+.registry a {
+  padding: 8px 10px;
+  font-size: 13px;
+}
+.rtOptions button[aria-pressed="true"] {
+  background: #482644;
+  border-color: #df69ae;
+  color: #ffe3f5;
+}
+.rtStatus {
+  margin: 22px 0 12px;
+}
+.rtYes,
+.rtNo,
+.rtGrade {
+  border-radius: 7px;
+  padding: 4px 9px;
+}
+.rtYes {
+  color: #80e4cd;
+  background: #173731;
+}
+.rtNo {
+  color: #ffd2a5;
+  background: #483329;
+}
+.rtGrade {
+  color: #c9bcff;
+  background: #30294f;
+}
+.rtArt {
+  margin: 18px 0;
+  gap: 16px;
+}
+.rtArt img {
+  width: 90px;
+  border-radius: 8px;
+}
+.rt details,
+.registry details {
+  margin: 15px 0;
+}
+.rt summary,
+.registry summary {
+  cursor: pointer;
+  color: #d4befd;
+}
+.rtScroll {
+  overflow-x: auto;
+}
+.registry table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 830px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.registry td,
+.registry th {
+  padding: 14px 9px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.registry th {
+  color: var(--muted);
+}
+.registry td:nth-child(5) {
+  width: 30%;
+}
+.registry a {
+  white-space: nowrap;
+}
+@media (max-width: 1100px) {
+  .rtGrid {
+    grid-template-columns: 1fr;
+  }
+}
