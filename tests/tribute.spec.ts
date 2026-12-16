@@ -42,12 +42,12 @@ test("FM alterna as vinhetas, reduz a capa e exporta o áudio local", async ({
   await expect(page.locator("#play")).toHaveText("Ouvir");
   expect(external).toEqual([]);
 });
-test("Phone exporta apenas a arte em dois formatos e cabe na tela móvel", async ({
+test("Phone exporta apenas a arte em três tamanhos e cabe na tela móvel", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/mm/index.html#phone");
-  for (const size of [2160, 1920]) {
+  for (const size of [2160, 1024, 1920]) {
     await page.selectOption("#ratio", String(size));
     await page.locator("#lock").click();
     await expect(page.locator("#clock")).toBeVisible();
@@ -62,7 +62,7 @@ test("Phone exporta apenas a arte em dois formatos e cabe na tela móvel", async
       page.locator("#png").click(),
     ]);
     const raw = await readFile(await download.path());
-    expect(raw.readUInt32BE(16)).toBe(1080);
+    expect(raw.readUInt32BE(16)).toBe(size === 1024 ? 512 : 1080);
     expect(raw.readUInt32BE(20)).toBe(size);
     expect(raw.equals(Buffer.from(a.split(",")[1], "base64"))).toBeTruthy();
     await page.locator("#clean").click();

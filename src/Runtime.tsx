@@ -210,9 +210,46 @@ function Proof({ entry }: { entry: Evidence }) {
   );
 }
 function Registry({ entries }: { entries: Evidence[] }) {
+  const [watch, setWatch] = useState<{
+    checked_at: string;
+    changes: unknown[];
+    errors: string[];
+  }>();
+  useEffect(() => {
+    fetch("/api/runtime/observations/json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((w) => {
+        if (
+          typeof w?.checked_at === "string" &&
+          Array.isArray(w.changes) &&
+          Array.isArray(w.errors)
+        )
+          setWatch(w);
+      })
+      .catch(() => {});
+  }, []);
   return (
     <section className="registry">
       <h2>Registro de evidências</h2>
+      <details>
+        <summary>Monitor público opcional · nível F</summary>
+        {watch ? (
+          <>
+            <p>
+              Última coleta · {watch.checked_at} · {watch.changes.length}{" "}
+              registros novos ou alterados · {watch.errors.length} consultas
+              incompletas.
+            </p>
+            <a href="/api/runtime/observations/json">Relatório JSON</a>{" "}
+            <a href="/api/runtime/observations/md">Resumo Markdown</a>
+          </>
+        ) : (
+          <p>
+            Sem relatório local. Consulte o guia MATERIAL_STUDIO em Documentação
+            para executar uma consulta manual ao GitHub.
+          </p>
+        )}
+      </details>
       <p>
         A indicação B se refere à interface do jogo. As fontes consultadas não
         demonstram a camiseta na versão alvo.

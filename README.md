@@ -4,6 +4,8 @@ Ferramenta local para investigar a Camiseta Vice City Contorno Branco e preparar
 
 [M&M FM e M&M Phone](docs/MM_FM_PHONE.md) oferecem rádio e fundos de celular sintéticos para testar offline no PC.
 
+**Material Studio** reúne o guarda-roupa local, o grafo de referências, o inspetor UV, a prévia 3D e as métricas dos nove níveis BC7. O guia inclui o percurso com a camiseta sintética e o formato de importação local. [Guia do Material Studio](docs/MATERIAL_STUDIO.md)
+
 Abra **Iniciar.cmd** e entre em [localhost](http://127.0.0.1:8765). O [guia inicial](docs/QUICK_START.md) mostra como testar sem o jogo. Veja também [instalação](docs/INSTALLATION.md), [pesquisa](docs/RESEARCH.md), [compatibilidade](docs/COMPATIBILITY.md), [testes](docs/TEST_REPORT.md) e [próximos passos](docs/NEXT_STEPS.md).
 
 Para conferir **M&M TEST 001** com o HD conectado, abra **Validação → Runtime Compatibility → Run Simulator**. O teste verifica o arquivo local antes e depois do ciclo. **Evidence Registry** mostra por que os três provedores de PS5 estão bloqueados. O [ensaio opcional em C++17](docs/native-check.md) também compara os bytes das duas peças nas três fases no PC. Consulte o [relatório de validação](docs/runtime-report.md), o [simulador](docs/runtime-providers.md), o [M&M Pack v1](docs/mm-pack-v1.md), a [matriz de evidências](docs/evidence-matrix.md) e os [critérios de homologação](docs/ps5-validation-gate.md).

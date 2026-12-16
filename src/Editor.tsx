@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useId, useRef, useState } from "react";
 import {
   Download,
   Save,
@@ -149,14 +149,21 @@ export function Shirt({
   );
 }
 
+const GarmentPreview = lazy(() => import("./GarmentPreview"));
 type Area = { x: number; y: number; w: number; h: number };
+const printArea = { x: 16.40625, y: 1.5625, w: 67.1875, h: 96.875 };
+const colors = { brightness: 100, contrast: 100, saturation: 100 };
 type Props = {
+  studio?: boolean;
+  white?: boolean;
+  openStudio?: () => void;
   preview: boolean;
   base: string;
   approved: boolean;
   onExport: (original: string, modified: string, area: Area) => void;
 };
 const defaults = {
+  ...colors,
   x: 0,
   y: 0,
   w: 100,
@@ -257,16 +264,22 @@ function draw(
   out: HTMLCanvasElement,
   p: Options,
   photo: HTMLCanvasElement | null,
+  clearPrint = false,
 ) {
   const { x, y, w, h } = bounds(base, p);
   out.width = base.width;
   out.height = base.height;
-  const c = out.getContext("2d")!;
+  const c = out.getContext("2d", { willReadFrequently: true })!;
   c.drawImage(base, 0, 0);
   c.save();
   c.beginPath();
   c.rect(x, y, w, h);
   c.clip();
+  if (
+    clearPrint &&
+    (p.template === templates[0] || photo || p.text || p.ornament)
+  )
+    c.clearRect(x, y, w, h);
   if (p.replace) {
     c.fillStyle = p.paper;
     c.fillRect(x, y, w, h);
@@ -275,6 +288,8 @@ function draw(
   c.rotate((Math.PI * p.turn) / 180);
   c.scale((p.scale * p.stretch) / 10000, p.scale / 100);
   c.globalAlpha = p.opacity / 100;
+  if (p.brightness !== 100 || p.contrast !== 100 || p.saturation !== 100)
+    c.filter = `brightness(${p.brightness}%) contrast(${p.contrast}%) saturate(${p.saturation}%)`;
   const s = Math.min(w, h);
   if (p.template === templates[0]) {
     const g = c.createLinearGradient(-s / 2, -s / 2, s / 2, s / 2);
@@ -346,19 +361,41 @@ function keyColor(photo: HTMLCanvasElement, threshold: number) {
   return copy;
 }
 
-export default function Editor({ preview, base, approved, onExport }: Props) {
+export default function Editor({
+  preview,
+  base,
+  approved,
+  onExport,
+  studio,
+  white: useWhiteBase,
+  openStudio,
+}: Props) {
   const [p, set] = useState(defaults);
+  const [past, remember] = useState<Options[]>([]);
+  const [future, redo] = useState<Options[]>([]);
+  function resetHistory() {
+    remember([]);
+    redo([]);
+  }
   const [source, setSource] = useState<HTMLCanvasElement | null>(null);
   const [photo, setPhoto] = useState<HTMLCanvasElement | null>(null);
   const [busy, setBusy] = useState(false);
   const [message, tell] = useState("");
   const [synthetic, mark] = useState(!base);
+  const [white, lockArea] = useState(!!useWhiteBase);
+  const [packLevel, selectPack] = useState(-1);
   const out = useRef<HTMLCanvasElement>(null);
   const [pair, compare] = useState(["", ""]);
   const [show, setShow] = useState(true);
   useEffect(() => {
     let active = true;
     setSource(null);
+    compare(["", ""]);
+    resetHistory();
+    lockArea(!!useWhiteBase);
+    selectPack(-1);
+    set(useWhiteBase ? { ...defaults, ...printArea, alpha: false } : defaults);
+    setPhoto(null);
     tell("");
     mark(!base);
     if (base)
@@ -379,7 +416,7 @@ export default function Editor({ preview, base, approved, onExport }: Props) {
     return () => {
       active = false;
     };
-  }, [base]);
+  }, [base, useWhiteBase]);
   useEffect(() => {
     if (!source || !out.current) return;
     draw(
@@ -387,10 +424,19 @@ export default function Editor({ preview, base, approved, onExport }: Props) {
       out.current,
       p,
       photo && approved ? keyColor(photo, p.remove) : null,
+      white,
     );
     if (preview) compare([png(source), png(out.current)]);
-  }, [source, p, photo, preview, approved]);
+    else if (studio) {
+      const timer = setTimeout(() => {
+        if (out.current) compare([png(source), png(out.current)]);
+      }, 120);
+      return () => clearTimeout(timer);
+    } else compare(["", ""]);
+  }, [source, p, photo, preview, approved, studio, white]);
   const edit = (values: Partial<Options>) => {
+    remember((prev) => [...prev.slice(-39), p]);
+    redo([]);
     set({ ...p, ...values });
     tell("");
   };
@@ -415,6 +461,7 @@ export default function Editor({ preview, base, approved, onExport }: Props) {
             body: JSON.stringify({
               p,
               synthetic,
+              white,
               src: png(source!),
               photo: approved && photo ? png(photo) : null,
             }),
@@ -428,6 +475,7 @@ export default function Editor({ preview, base, approved, onExport }: Props) {
     if (!doc) throw Error("Ainda não há projeto salvo.");
     if (doc.photo && !approved)
       throw Error("A foto exige confirmação do teste no console.");
+    if (doc.p) doc.p = { ...colors, ...doc.p };
     if (
       ![doc.src, doc.photo || doc.src].every(
         (v) => typeof v === "string" && v.startsWith("data:image/png;base64,"),
@@ -437,8 +485,16 @@ export default function Editor({ preview, base, approved, onExport }: Props) {
     )
       throw Error("Projeto inválido.");
     const img = await decode(doc.src);
+    if (doc.white === true) {
+      if (img.width !== 1024 || img.height !== 1024)
+        throw Error("Dimensões incompatíveis com a área 1019.");
+      Object.assign(doc.p, printArea);
+    }
+    lockArea(doc.white === true);
+    selectPack(-1);
     bounds(img, doc.p);
     const ph = doc.photo ? await decode(doc.photo, true) : null;
+    resetHistory();
     setSource(img);
     mark(doc.synthetic);
     setPhoto(ph);
@@ -460,6 +516,7 @@ export default function Editor({ preview, base, approved, onExport }: Props) {
       </output>
       <input
         type="range"
+        aria-label={label}
         min={min}
         max={max}
         value={Number(p[k])}
@@ -478,12 +535,82 @@ export default function Editor({ preview, base, approved, onExport }: Props) {
     (p.template === templates[0] || !!p.text || (approved && photo));
   return (
     <div className="mm-editor">
+      {studio && white && (
+        <label>
+          Textura personalizada na prévia{" "}
+          <select
+            value={packLevel}
+            onChange={(e) => selectPack(Number(e.target.value))}
+          >
+            <option value={-1}>Composição atual</option>
+            {Array.from({ length: 9 }, (_, i) => (
+              <option key={i} value={i}>
+                Pack v1 auditado · Mip {i} · {1024 >> i} px
+              </option>
+            ))}
+          </select>
+          {packLevel >= 0 && (
+            <small>
+              {" "}
+              A exportação PNG continua usando a composição do editor.
+            </small>
+          )}
+        </label>
+      )}
+      {studio && source && area && pair[0] && (
+        <Suspense fallback={<p>Preparando visualizador local…</p>}>
+          <GarmentPreview
+            original={pair[0]}
+            custom={
+              white && packLevel >= 0
+                ? "/api/quality/mip/" + packLevel
+                : pair[1]
+            }
+            area={[
+              (area.x * 1024) / source.width,
+              (area.y * 1024) / source.height,
+              ((area.x + area.w) * 1024) / source.width,
+              ((area.y + area.h) * 1024) / source.height,
+            ]}
+          />
+        </Suspense>
+      )}
+      {studio && <h2>Composição do editor</h2>}
       <div className="mm-actions">
         <span>
           <ShirtIcon size={17} />
-          {synthetic ? "Base sintética" : "Base do catálogo"} · PNG RGBA{" "}
-          {source && source.width + " × " + source.height}
+          {white
+            ? "Área 1019"
+            : synthetic
+              ? "Base sintética"
+              : "Base do catálogo"}{" "}
+          · PNG RGBA {source && source.width + " × " + source.height}
         </span>
+        {!studio && <button onClick={openStudio}>Ver em 3D e UV</button>}
+        {!preview && (
+          <>
+            <button
+              disabled={busy || !past.length}
+              onClick={() => {
+                redo([p, ...future]);
+                set(past[past.length - 1]);
+                remember(past.slice(0, -1));
+              }}
+            >
+              Desfazer
+            </button>
+            <button
+              disabled={busy || !future.length}
+              onClick={() => {
+                remember([...past, p]);
+                set(future[0]);
+                redo(future.slice(1));
+              }}
+            >
+              Refazer
+            </button>
+          </>
+        )}
         <button disabled={busy} onClick={() => run(() => project(false))}>
           <Upload size={16} />
           Reabrir
@@ -550,7 +677,12 @@ export default function Editor({ preview, base, approved, onExport }: Props) {
           {!preview && (
             <button
               onClick={() => {
-                set({ ...defaults, template: templates[1] });
+                resetHistory();
+                set({
+                  ...defaults,
+                  ...(white ? printArea : {}),
+                  template: templates[1],
+                });
                 setPhoto(null);
                 tell("Base restaurada, sem estampa.");
               }}
@@ -601,8 +733,19 @@ export default function Editor({ preview, base, approved, onExport }: Props) {
                         throw Error("Use PNG ou JPEG de até 12 MB.");
                       const url = URL.createObjectURL(file);
                       try {
+                        const sig = new Uint8Array(
+                          await file.slice(0, 8).arrayBuffer(),
+                        );
+                        if (
+                          file.type === "image/png"
+                            ? sig.join(",") !== "137,80,78,71,13,10,26,10"
+                            : sig[0] !== 255 || sig[1] !== 216 || sig[2] !== 255
+                        )
+                          throw Error("Assinatura da imagem inválida.");
                         setPhoto(await decode(url, true));
-                        edit({
+                        resetHistory();
+                        set({
+                          ...p,
                           template:
                             p.template === templates[0]
                               ? templates[1]
@@ -622,12 +765,16 @@ export default function Editor({ preview, base, approved, onExport }: Props) {
             )}
             <details open>
               <summary>Região da estampa</summary>
-              <div className="mm-fields">
-                {slider("x", "Esquerda", 0, 99)}
-                {slider("y", "Topo", 0, 99)}
-                {slider("w", "Largura", 1)}
-                {slider("h", "Altura", 1)}
-              </div>
+              {white ? (
+                <p>Entrada 1019 · região fixa de 688 × 992 px.</p>
+              ) : (
+                <div className="mm-fields">
+                  {slider("x", "Esquerda", 0, 99)}
+                  {slider("y", "Topo", 0, 99)}
+                  {slider("w", "Largura", 1)}
+                  {slider("h", "Altura", 1)}
+                </div>
+              )}
               <label>
                 <input
                   type="checkbox"
@@ -665,6 +812,13 @@ export default function Editor({ preview, base, approved, onExport }: Props) {
                 {slider("stretch", "Proporção", 20, 200)}
                 {slider("opacity", "Opacidade")}
               </div>
+            </details>
+            <details>
+              <summary>Cor da estampa</summary>
+              {slider("brightness", "Brilho", 0, 200)}
+              {slider("contrast", "Contraste", 0, 200)}
+              {slider("saturation", "Saturação", 0, 200)}
+              <button onClick={() => edit(colors)}>Repor cores</button>
             </details>
             {photo && approved && (
               <details open>

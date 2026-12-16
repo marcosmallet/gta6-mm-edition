@@ -196,6 +196,7 @@ function select(i, resume = false) {
   });
   if (phone) {
     el("wall").height = Number(el("ratio").value);
+    el("wall").width = el("wall").height === 1024 ? 512 : 1080;
     paint(el("wall"), index, true);
     el("wall").setAttribute("aria-label", "Papel de parede " + item.name);
     view(screen);
