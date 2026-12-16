@@ -1,4 +1,5 @@
-import { Radio, Smartphone } from "lucide-react";
+import { Radio, Smartphone, Boxes } from "lucide-react";
+import MaterialStudio from "./MaterialStudio";
 import Runtime from "./Runtime";
 import { inspectProfile } from "./inspectProfile";
 import { createRoot } from "react-dom/client";
@@ -51,6 +52,7 @@ const pages = [
   "Documentação",
   "Runtime Compatibility",
   "Evidence Registry",
+  "Material Studio",
 ];
 const icons = [
   LayoutDashboard,
@@ -69,6 +71,7 @@ const icons = [
   BookOpen,
   Layers3,
   ShieldCheck,
+  Boxes,
 ];
 const groups: Record<number, string> = {
   0: "Espaço de trabalho",
@@ -633,10 +636,16 @@ function App() {
               </p>
             </section>
           )}
-          <div hidden={page !== 7 && page !== 8}>
-            {(page === 7 || page === 8 || base || d.cli) && (
+          {page === 16 && (
+            <MaterialStudio api={api} base={base} changeBase={B} go={go} />
+          )}
+          <div hidden={page !== 7 && page !== 8 && page !== 16}>
+            {saved.workspace && (
               <Editor
                 key={saved.workspace}
+                studio={page === 16}
+                white={base === "/api/quality/original"}
+                openStudio={() => go(16)}
                 base={base}
                 approved={!!c.approved}
                 preview={page === 8}

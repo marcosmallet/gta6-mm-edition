@@ -159,6 +159,22 @@ def preview():
     return Response(validated(workspace())[2][PREVIEW], media_type="image/png")
 
 
+@router.get("/observations/{kind}")
+def observations(kind: Literal["json", "md"]):
+    path = workspace() / f"mm-watch.{kind}"
+    if (
+        path.resolve() != path
+        or not path.is_file()
+        or path.stat().st_size > 2 * 1024**2
+    ):
+        raise HTTPException(404, "Execute o monitor público opcional no PC.")
+    return Response(
+        path.read_bytes(),
+        media_type="application/json" if kind == "json" else "text/plain",
+        headers={"Content-Disposition": f'attachment; filename="mm-watch.{kind}"'},
+    )
+
+
 class SimulatorRequest(Strict):
     provider: Literal["simulator"] = "simulator"
 

@@ -14,6 +14,9 @@ def entry(
     level,
     feature,
     limitations,
+    checked_at="2026-12-12",
+    platform="PS5",
+    test_type="Revisão documental",
 ):
     return {
         "id": key,
@@ -27,7 +30,11 @@ def entry(
         "evidence_level": level,
         "feature": feature,
         "limitations": limitations,
-        "checked_at": "2026-12-12",
+        "checked_at": checked_at,
+        "platform": platform,
+        "test_type": test_type,
+        "reproduction": "Consultar a revisão e o recorte indicados na fonte.",
+        "confidence": level,
     }
 
 
@@ -128,7 +135,7 @@ REGISTRY = [
         "—",
         "C",
         "O projeto para PS5 especifica 01.002.001.",
-        "Falta suporte documentado à entrada 1019 em 01.002.002.",
+        "Referência histórica. Em 15/12/2026 a URL retornou 404. Suporte a 1019 sem confirmação.",
     ),
     entry(
         "shvi-sdk",
@@ -144,4 +151,59 @@ REGISTRY = [
         "A ABI 1.11 documenta imagens 2D desenhadas na tela.",
         "Os renderizadores PS5 ignoram essas imagens. Sem API de estampas TTPF identificada.",
     ),
+    entry(
+        "sixng",
+        "SixNG",
+        "holdmysocks/SixNG",
+        "blob/d59ab57b22d4daf974ef6975422d5669330fe358/crates/sixng-core/src/ttpf.rs#L178",
+        "v0.50.0 e branch posterior",
+        "d59ab57b22d4daf974ef6975422d5669330fe358",
+        "GPL-3.0",
+        "Xbox",
+        "—",
+        "D",
+        "O leitor exige RDS5. ETPF direto falha na assinatura.",
+        "Composição em camadas serve como hipótese para PS5.",
+        "2026-12-16",
+        "Xbox",
+        "Inspeção estática de formato",
+    ),
+    entry(
+        "character",
+        "OpenRage · montagem",
+        "ragetools/openrage",
+        "blob/5f5c0d5dd4e38c6938434a289377b9694ededafc/crates/tools/or-cli/src/gta6/character.rs#L337-L401",
+        "Branch posterior à 0.2.0",
+        "5f5c0d5dd4e38c6938434a289377b9694ededafc",
+        "MIT",
+        "—",
+        "—",
+        "E",
+        "Exportação GLB candidata para personagens.",
+        "Subcomando ausente na CLI 0.2.0. Sem confirmação da peça alvo.",
+        "2026-12-15",
+        "PC",
+        "Fonte e ajuda da CLI",
+    ),
+    *[
+        entry(
+            f"shadow-{number}",
+            f"ShadowMountPlus · relato #{number}",
+            "drakmor/ShadowMountPlus",
+            f"issues/{number}",
+            "1.7beta12" if number == 245 else "Sem tag precisa",
+            "9655b9d8c757c2b937ccc36a89f0e391d299dcde",
+            "GPL-3.0",
+            "01.002.001",
+            fw,
+            "F",
+            symptom,
+            "Aberta. Relato em outra revisão, sem reprodução independente da camiseta.",
+            "2026-12-15",
+        )
+        for number, fw, symptom in (
+            (237, "10.20", "Erro 28 na alocação de metadados."),
+            (245, "10.60", "Desligamento e relato posterior de erro 28."),
+        )
+    ],
 ]
