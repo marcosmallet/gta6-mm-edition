@@ -14,6 +14,7 @@ Inventário resumido a partir de package-lock.json e dos metadados Python instal
 - ISC · lucide-react. Ver também os créditos de Feather no pacote.
 - Apache-2.0 · TypeScript, Playwright, python-multipart e opentelemetry-api.
 - MIT-CMU · Pillow.
+- MIT · ispc-texcomp 1.0.1, codificador CPU opcional com hashes fixos para as wheels. Os avisos acompanham a distribuição. [Publicação](https://pypi.org/project/ispc-texcomp/1.0.1/) · [Licença](https://github.com/K0lb3/ispc_texcomp_py/blob/master/LICENSE)
 - BSD-3-Clause · Uvicorn, Starlette, click, httpcore, httpx e idna.
 - BSD-2-Clause · Pygments. Packaging aceita Apache-2.0 ou BSD-2-Clause.
 - MPL-2.0 · certifi. PSF-2.0 · typing_extensions. Para Colorama consultar o arquivo de licença incluído no pacote.

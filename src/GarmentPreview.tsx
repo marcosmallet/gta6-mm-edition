@@ -6,6 +6,7 @@ import {
   decodeMaps,
   uvSummary,
   estimateCoverage,
+  countUvIslands,
   type Part,
 } from "./garmentModel";
 import { chart, demo, isolate, channels } from "./garmentDemo";
@@ -16,6 +17,12 @@ type Area = [number, number, number, number];
 type Props = { original: string; custom: string; area?: Area };
 type Frames = { key: string[]; images: HTMLCanvasElement[] };
 const initial = { zoom: 1, x: 0, y: 0 };
+
+function meshCounts(part: Part) {
+  const vertices = part.mesh.getAttribute("position").count;
+  return { vertices, triangles: (part.mesh.index?.count ?? vertices) / 3 };
+}
+
 async function frame(
   url: string,
   channel: number,
@@ -50,6 +57,7 @@ async function frame(
 export default function GarmentPreview({ original, custom, area }: Props) {
   const [parts, setParts] = useState(demo);
   const [filename, setFilename] = useState("");
+  const [modelSha, setModelSha] = useState("");
   const [part, setPart] = useState(0),
     [set, setUv] = useState(0);
   const [tab, setTab] = useState("3D");
@@ -90,6 +98,19 @@ export default function GarmentPreview({ original, custom, area }: Props) {
     [original, custom, mode, pattern],
   );
   const mesh = parts[part];
+  const modelCounts = useMemo(
+    () =>
+      parts.reduce(
+        (total, surface) => {
+          const counts = meshCounts(surface);
+          total.vertices += counts.vertices;
+          total.triangles += counts.triangles;
+          return total;
+        },
+        { vertices: 0, triangles: 0 },
+      ),
+    [parts],
+  );
   const summary = useMemo(
     () => uvSummary(mesh.mesh, mesh.sets[set]),
     [mesh, set],
@@ -97,6 +118,10 @@ export default function GarmentPreview({ original, custom, area }: Props) {
   const uv = tab === "UV" || fallback;
   const coverage = useMemo(
     () => (uv ? estimateCoverage(mesh.mesh, mesh.sets[set]) : null),
+    [uv, mesh, set],
+  );
+  const islands = useMemo(
+    () => (uv ? countUvIslands(mesh.mesh, mesh.sets[set]) : null),
     [uv, mesh, set],
   );
   const grid = useMemo(
@@ -201,13 +226,14 @@ export default function GarmentPreview({ original, custom, area }: Props) {
     flipY,
   ]);
 
-  function select(next: Part[], name: string) {
+  function select(next: Part[], name: string, hash = "") {
     if (mode === "PNG do modelo") setMode("Personalizada");
     setOffset(initial);
     setPart(next.findIndex((p) => p.sets.length > 0));
     setUv(0);
     setParts(next);
     setFilename(name);
+    setModelSha(hash);
     setProblem("");
     engine.current?.pose(0);
   }
@@ -217,7 +243,15 @@ export default function GarmentPreview({ original, custom, area }: Props) {
       if (file.size > LIMIT || !file.name.match(/\.(gltf|glb)$/i))
         throw Error("Escolha GLB ou glTF até 16 MiB.");
       const bytes = await file.arrayBuffer();
-      select(await decodeMaps(readModel(bytes)), file.name);
+      const next = await decodeMaps(readModel(bytes));
+      const sha = await crypto.subtle.digest("SHA-256", bytes);
+      select(
+        next,
+        file.name,
+        [...new Uint8Array(sha)]
+          .map((v) => v.toString(16).padStart(2, "0"))
+          .join(""),
+      );
     } catch (err) {
       setProblem(
         err instanceof Error && err.constructor === Error
@@ -418,6 +452,53 @@ export default function GarmentPreview({ original, custom, area }: Props) {
             GLB ou glTF com dados incorporados, até 16 MiB. Leitura local de
             triângulos em pose estática.
           </small>
+          {filename && (
+            <details>
+              <summary>Identificação do arquivo local</summary>
+              <small>
+                {parts.length} primitivas ·{" "}
+                {parts.filter((value) => !value.sets.length).length} sem UV
+                <br />
+                Vértices somados por primitiva {modelCounts.vertices} ·
+                Triângulos {modelCounts.triangles}
+              </small>
+              <small style={{ overflowWrap: "anywhere" }}>
+                SHA-256 {modelSha}
+              </small>
+              <ol style={{ paddingInlineStart: 22, overflowWrap: "anywhere" }}>
+                {parts.map((surface, i) => {
+                  const counts = meshCounts(surface);
+                  const maps = [
+                    surface.base && "Cor",
+                    surface.normal && "Normal",
+                    surface.orm && "Rugosidade e metalicidade",
+                  ].filter(Boolean);
+                  return (
+                    <li key={i}>
+                      <small>
+                        {surface.name} · {counts.vertices} vértices ·{" "}
+                        {counts.triangles} triângulos
+                        <br />
+                        {surface.sets.length
+                          ? surface.sets
+                              .map((_, index) => "TEXCOORD_" + index)
+                              .join(", ")
+                          : "Sem UV para aplicar estampa"}
+                        <br />
+                        {maps.length
+                          ? "Mapas PNG lidos · " + maps.join(", ")
+                          : "Sem mapa PNG compatível lido"}
+                      </small>
+                    </li>
+                  );
+                })}
+              </ol>
+              <small>
+                A identidade da variante depende de procedência externa ao
+                arquivo.
+              </small>
+            </details>
+          )}
           {problem && <div role="alert">{problem}</div>}
           {loading && <progress aria-label="Lendo modelo" />}
           {filename && (
@@ -501,6 +582,13 @@ export default function GarmentPreview({ original, custom, area }: Props) {
                   ? "Orientações mistas. Verifique possíveis espelhamentos."
                   : ""}
                 {summary.outside > 0 ? " Há coordenadas fora de 0–1." : ""}
+              </small>
+              <small>
+                {islands === null
+                  ? "Contagem de ilhas suspensa por tamanho."
+                  : islands +
+                    (islands === 1 ? " ilha UV" : " ilhas UV") +
+                    " por continuidade de arestas"}
               </small>
             </>
           ) : (

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { BufferGeometry, Float32BufferAttribute } from "three";
-import { estimateCoverage } from "./garmentModel";
+import { countUvIslands, estimateCoverage } from "./garmentModel";
 import { demo, isolate } from "./garmentDemo";
 import { readModel, uvSummary, LIMIT } from "./garmentModel";
 
@@ -142,6 +142,26 @@ describe("Modelo da peça", () => {
     const s = uvSummary(p.mesh, p.sets[0]);
     expect(s.flat + s.outside).toBe(0);
     expect(s.positive + s.negative).toBe(1040);
+  });
+  it("separa ilhas na costura mesmo com vértices duplicados", () => {
+    const mesh = new BufferGeometry();
+    mesh.setAttribute(
+      "position",
+      new Float32BufferAttribute(
+        [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0],
+        3,
+      ),
+    );
+    const continuous = new Float32BufferAttribute(
+      [0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1],
+      2,
+    );
+    const seam = new Float32BufferAttribute(
+      [0, 0, 1, 0, 0, 1, 0.25, 0.75, 0.75, 0.25, 1, 1],
+      2,
+    );
+    expect(countUvIslands(mesh, continuous)).toBe(1);
+    expect(countUvIslands(mesh, seam)).toBe(2);
   });
   it("verifica o cabeçalho PNG incorporado e limita a expansão", () => {
     const doc = fixture();

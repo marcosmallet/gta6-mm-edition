@@ -11,6 +11,8 @@ Em **Material Studio → Caimento e mapa UV**, o modelo inicial é uma camiseta 
 
 Escolha um GLB 2.0 com JSON e BIN ou um glTF 2.0 com um único buffer base64 incorporado. O leitor estático usa apenas bytes locais. Recusa referências externas e extensões obrigatórias. Não resolve URLs fornecidas pelo arquivo. Não envia o modelo à API. Se a leitura falhar, o modelo anterior permanece disponível.
 
+Abra **Identificação do arquivo local** para conferir o SHA-256, os vértices somados por primitiva e a contagem de triângulos. Cada primitiva lista o nome disponível, os conjuntos UV e os tipos de mapas PNG lidos. As primitivas sem UV aparecem no inventário e ficam de fora do seletor de superfície para estampa. O total de vértices inclui repetições entre primitivas. O hash identifica os bytes importados. A associação à variante exige evidência externa ao arquivo.
+
 | Recurso | Limite efetivo |
 |---|---|
 | Arquivo | 16 MiB, uma cena ativa, até 1.024 nós visitados e 64 níveis de hierarquia |

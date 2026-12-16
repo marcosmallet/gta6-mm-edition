@@ -7,11 +7,9 @@ from pathlib import Path
 from fastapi import HTTPException
 from pydantic import BaseModel
 
-HOME = Path(os.environ.get("MM_HOME", Path(os.environ["LOCALAPPDATA"]) / "MMStudio"))
-CLI = (
-    Path(os.environ["LOCALAPPDATA"])
-    / "MMStudio/tools/openrage-0.2.0-windows-x64/openrage-cli.exe"
-)
+DATA_HOME = Path(os.environ.get("LOCALAPPDATA") or Path.home() / ".local" / "share")
+HOME = Path(os.environ.get("MM_HOME") or DATA_HOME / "MMStudio")
+CLI = DATA_HOME / "MMStudio/tools/openrage-0.2.0-windows-x64/openrage-cli.exe"
 DIGEST = "c7127f427186d46f6305067300f6919a750cae30e88f8466ba8402db4cbb68b1"
 CONFIG = HOME / "settings.json"
 

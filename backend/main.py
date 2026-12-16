@@ -15,7 +15,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageChops
 
-from . import catalog, materials, quality, rage, runtime, shadowmount
+from . import catalog, materials, production, quality, rage, runtime, shadowmount
 from .settings import (
     CONFIG,
     Config,
@@ -37,6 +37,7 @@ app.include_router(runtime.router)
 app.include_router(catalog.router)
 app.include_router(quality.router)
 app.include_router(materials.router)
+app.include_router(production.router)
 ROOT = Path(__file__).resolve().parents[1]
 
 
