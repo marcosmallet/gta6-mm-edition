@@ -1,0 +1,4 @@
+# Optional CPU encoder. Verified CPython 3.11+ wheels for Windows and Linux x86-64.
+ispc-texcomp==1.0.1 \
+    --hash=sha256:08ef519036b6229e7e207106cdc9a19101deb46cbf105ca8ec9e10d59cc69ac8 \
+    --hash=sha256:48cc5f46351b0a6e15d48b68fa9feba57d59a1396c5ed90d93df18c3d84eeca7
