@@ -12,7 +12,7 @@ Salve cada WAV e sua capa PNG de 1024 × 1024 em uma pasta própria para evitar 
 
 ## Fase 2 · Telefone
 
-Escolha uma arte e compare a tela bloqueada, a tela inicial e a arte limpa. O PNG exportado exclui relógio e ícones. Há duas proporções de demonstração, 1080 × 1920 e 1080 × 2160.
+Escolha uma arte e compare a tela bloqueada, a tela inicial e a arte limpa. O PNG exportado exclui relógio e ícones. Os tamanhos disponíveis são 1080 × 1920, 1080 × 2160 e 512 × 1024. O último facilita comparar a composição com a resolução publicada para os fundos de interface. O PNG é uma prévia local e a compatibilidade com TT62 segue em aberto.
 
 ![Telefone](screens/mm-phone.png)
 

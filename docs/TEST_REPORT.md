@@ -1,6 +1,41 @@
-# Relatório local · 12/12/2026
+# Relatório local de testes
 
-## Validação atual
+## Material Studio · 16/12/2026
+
+No checkout público, o build foi concluído antes de executar os testes. Passaram os 140 testes Python versionados, os 17 do Vitest, os 17 do Playwright e o Ruff. A diferença na contagem Python corresponde aos testes locais fora da publicação.
+
+O estado inicial em `0153bd4` passou em 138 testes Python, 9 Vitest e 12 Playwright. A entrega passou em 187 casos nessas três suítes, incluindo os testes locais que já existiam fora do Git. Os 15 casos do laboratório C++17 também passaram nas duas configurações.
+
+| Comando na raiz | Resultado |
+|---|---|
+| `rtk proxy .venv\Scripts\python.exe -m pytest -q` | 153 aprovados em 9,88 s |
+| `rtk npm test` | 17 aprovados em 1,22 s |
+| `rtk npm run e2e` | 17 aprovados em 25,9 s no Chromium |
+| `rtk npm run build` | TypeScript aprovado. Build Vite em 3,70 s. |
+| `rtk proxy .venv\Scripts\ruff.exe check backend tests scripts` | Aprovado |
+| `rtk proxy node_modules\.bin\prettier.cmd --check` com os arquivos TS, TSX e CSS da entrega | Aprovado |
+| `rtk proxy wsl.exe -d Ubuntu -- bash native/lab/run.sh` | 15/15 na configuração otimizada e 15/15 com ASan, UBSan e LeakSanitizer |
+| `rtk proxy .venv\Scripts\python.exe -m backend.material_audit` | Coleta reproduzida com PSO e ETPF locais |
+| `rtk proxy .venv\Scripts\python.exe -m scripts.material_channels` | Sete DDS analisados em pasta temporária |
+| `scripts.verify_ttpf.audit_pair` no Python local | 88,87 s. Entrada 1019 igual ao DDS esperado. 674 e todos os bytes fora da região 1019 preservados. |
+| `rtk proxy .venv\Scripts\python.exe -m scripts.watch_tools` e rodadas por grupo | Metadados públicos de 11 projetos e quatro ocorrências. Uma atualização parcial pela cota conservou o último resultado válido. |
+
+O Playwright testou edição, recuperação, área protegida, importação do catálogo, filtro, notas, exportação, 3D e uso sem WebGL, FM, Phone e estados de compatibilidade. No Chromium com o perfil de referência, a área X 168, Y 16, 688 × 992 apareceu junto aos dados reais do Pack sintético. A troca para o Mip 4 atualizou as imagens do inspetor. O PSNR mostrado foi 63,931 dB, sem erros do navegador.
+
+Durante o desenvolvimento, o teste de brilho revelou um rótulo ambíguo. O rótulo acessível foi ligado diretamente ao slider, o teste passou a aguardar a primeira composição e a leitura repetida do canvas foi configurada para o teste de restauração de pixels. Os links do monitor ganharam descrições distintas para eliminar ambiguidade no teste do registro. A leitura de uma issue individual na API retornou objeto, tratado separadamente das listas com teste de regressão. A cota da API pública impediu uma nova leitura redundante da lista de issues do Kraken Mount no último ciclo.
+
+Permanecem os avisos de Starlette com httpx e de diretivas do Lucide. O JavaScript inicial passou de 286,54 para 302,63 kB e de 92,82 para 98,64 kB gzip. O módulo 3D de 565,37 kB, ou 144,22 kB gzip, é carregado sob demanda e ultrapassa o limiar de aviso de 500 kB do Vite.
+
+### Revisão de segurança e licenças
+
+- O servidor real rejeitou com HTTP 403 a leitura de `/api/materials` com origem externa. Mantém a verificação da origem e do host e o limite de corpo para alterações. O serviço em loopback pressupõe processos locais confiáveis. [Limites de privacidade](SECURITY.md)
+- A revisão local abrangeu validação de campos e transações no catálogo, nomes de arquivo sem componentes de caminho e consultas SQL parametrizadas. O Playwright e o Vitest cobriram a recusa de referências externas em glTF. O leitor valida dimensões do PNG e limites dos buffers antes de decodificar e não envia a malha para a API. Os testes de qualidade cobrem a referência ausente, limites de nível, integridade e prévias.
+- O Daybreak retornou `access=denied`, `isEligibleWorkspace=false` e `localSecurityEnabled=false` para a conta ativa. A checagem de configuração não iniciou um scan. A branch permanece local.
+- Three.js 0.187.0 integra a prévia sob MIT, com o aviso integral no build. Os utilitários externos de pesquisa continuam separados. [Licenças e procedência](THIRD_PARTY_LICENSES.md)
+
+## Registro de 12/12/2026
+
+### Validação daquela versão
 
 O [estudo de memória](estudo-memoria.md) passou em 15 testes C++17, repetidos com instrumentação de memória, sem alertas. A suíte da aplicação passou em 125 testes Python, 9 Vitest e 10 Playwright. São 159 casos distintos, incluindo 2 testes de retenção e liberação da leitura em 1440 e 390 pixels. Build, Ruff e formatação dos arquivos do laboratório passaram. Permanecem os avisos de dependências descritos abaixo. A abertura direta do HTML com o navegador em modo offline também foi verificada.
 

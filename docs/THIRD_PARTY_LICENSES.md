@@ -6,6 +6,8 @@ O verificador opcional chama o [TTPF Viewer 0.6.0](https://github.com/paryzius/t
 
 ## Dependências locais
 
+O visualizador usa Three.js 0.187.0, MIT, copyright © 2010–2026 three.js authors. O [aviso integral](../public/three-LICENSE.txt) acompanha o build. @types/three da mesma versão é MIT e usado apenas no desenvolvimento. O Studio não distribui os utilitários de jogos pesquisados.
+
 Inventário resumido a partir de package-lock.json e dos metadados Python instalados. As versões ficam em [requirements.txt](../requirements.txt) e [package-lock.json](../package-lock.json). Os avisos completos acompanham cada pacote em node_modules e nos diretórios dist-info do ambiente virtual.
 
 - MIT · React, React DOM, tipos do React, Vite, Vitest, FastAPI, Pydantic, pydantic-core, pytest, Ruff, pluggy, annotated-doc, annotated-types, AnyIO, h11, iniconfig e typing-inspection.
