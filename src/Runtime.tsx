@@ -24,6 +24,20 @@ interface Evidence {
   limitations: string;
   checked_at: string;
 }
+interface GarmentEvidence {
+  id: string;
+  level: string;
+  source: string;
+  version: string;
+  platform: string;
+  artifact: string;
+  sha256: string | null;
+  method: string;
+  result: string;
+  limitation: string;
+  date: string;
+  test: string;
+}
 interface Provider {
   id: string;
   name: string;
@@ -66,6 +80,7 @@ interface Report {
   };
   providers: Provider[];
   registry: Evidence[];
+  garment_evidence?: GarmentEvidence[];
   ready: boolean;
   reason?: string;
   pack?: {
@@ -209,7 +224,13 @@ function Proof({ entry }: { entry: Evidence }) {
     </a>
   );
 }
-function Registry({ entries }: { entries: Evidence[] }) {
+function Registry({
+  entries,
+  garments,
+}: {
+  entries: Evidence[];
+  garments: GarmentEvidence[];
+}) {
   const [watch, setWatch] = useState<{
     checked_at: string;
     changes: unknown[];
@@ -231,6 +252,29 @@ function Registry({ entries }: { entries: Evidence[] }) {
   return (
     <section className="registry">
       <h2>Registro de evidências</h2>
+      {garments.length > 0 && (
+        <details>
+          <summary>Validação local de vestuário e DDS</summary>
+          {garments.map((item) => (
+            <article key={item.id}>
+              <h3>
+                {item.level} · {item.source}
+              </h3>
+              <p>{item.result}</p>
+              <p>{item.limitation}</p>
+              <small>
+                {item.platform} · {item.version} · {item.date}
+              </small>
+              <small>{item.artifact}</small>
+              {item.sha256 && (
+                <code style={{ overflowWrap: "anywhere" }}>{item.sha256}</code>
+              )}
+              <p>{item.method}</p>
+              <small>{item.test}</small>
+            </article>
+          ))}
+        </details>
+      )}
       <details>
         <summary>Monitor público opcional · nível F</summary>
         {watch ? (
@@ -362,7 +406,10 @@ export default function Runtime({
       spin(false);
     }
   }
-  if (registry) return <Registry entries={entries} />;
+  if (registry)
+    return (
+      <Registry entries={entries} garments={report.garment_evidence ?? []} />
+    );
   return (
     <div className="rt">
       <section>

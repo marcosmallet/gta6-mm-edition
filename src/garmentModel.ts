@@ -398,3 +398,70 @@ export function uvSummary(mesh: T.BufferGeometry, uv: T.BufferAttribute) {
   for (const value of uv.array) if (value < 0 || value > 1) outside++;
   return { positive, negative, flat, outside };
 }
+
+export function countUvIslands(mesh: T.BufferGeometry, uv: T.BufferAttribute) {
+  const vertices = mesh.getAttribute("position");
+  const triangles = (mesh.index?.count ?? vertices.count) / 3;
+  if (triangles > 40_000) return null;
+  const edgeOwner = new Map<string, number>();
+  const canonicalVertices = new Map<string, number>();
+  const vertexIds = new Int32Array(vertices.count).fill(-1);
+  const parent = new Int32Array(triangles);
+  const rank = new Uint8Array(triangles);
+  let islands = 0;
+  const root = (start: number) => {
+    let node = start;
+    while (parent[node] !== node) {
+      parent[node] = parent[parent[node]];
+      node = parent[node];
+    }
+    return node;
+  };
+  function id(i: number) {
+    if (vertexIds[i] >= 0) return vertexIds[i];
+    const key = [
+      vertices.getX(i),
+      vertices.getY(i),
+      vertices.getZ(i),
+      uv.getX(i),
+      uv.getY(i),
+    ].join(",");
+    let value = canonicalVertices.get(key);
+    if (value === undefined) {
+      value = canonicalVertices.size;
+      canonicalVertices.set(key, value);
+    }
+    return (vertexIds[i] = value);
+  }
+  const index = (i: number) => mesh.index?.getX(i) ?? i;
+  for (let t = 0; t < triangles; t++) {
+    const [a, b, c] = [0, 1, 2].map((i) => index(t * 3 + i));
+    const area =
+      (uv.getX(b) - uv.getX(a)) * (uv.getY(c) - uv.getY(a)) -
+      (uv.getY(b) - uv.getY(a)) * (uv.getX(c) - uv.getX(a));
+    if (Math.abs(area) < 1e-10) continue;
+    parent[t] = t;
+    islands++;
+    const [x, y, z] = [a, b, c].map(id);
+    for (const [u, v] of [
+      [x, y],
+      [y, z],
+      [z, x],
+    ]) {
+      const key = Math.min(u, v) + ":" + Math.max(u, v);
+      const owner = edgeOwner.get(key);
+      if (owner === undefined) {
+        edgeOwner.set(key, t);
+        continue;
+      }
+      let p = root(owner),
+        q = root(t);
+      if (p === q) continue;
+      if (rank[p] < rank[q]) [p, q] = [q, p];
+      parent[q] = p;
+      if (rank[p] === rank[q]) rank[p]++;
+      islands--;
+    }
+  }
+  return islands;
+}

@@ -14,7 +14,8 @@ Abra **Iniciar.cmd** e selecione **Material Studio** no menu do [Studio local](h
 6. Na [prévia 3D](3D_PREVIEW.md), alterne **Comparar**, **Calibragem**, frente, costas e lateral. No [inspetor UV](UV_INSPECTOR.md), confira orientação, escala e canais. Importações de malha ficam no navegador e devem ser refeitas ao sair do visor. O projeto salvo restaura a composição 2D. A malha de demonstração é genérica.
 7. Se o Pack v1 estiver autenticado no workspace, o seletor da área 1019 permite usar um dos nove mipmaps como imagem personalizada no visor. Para ver suas próprias edições, volte a **Composição atual**. Em **Qualidade do Pack** confira as [métricas BC7](TEXTURE_QUALITY.md) e baixe o pacote de teste validado.
 8. **Exportar PNG** verifica diferenças dentro da área e disponibiliza a imagem e o pacote de alterações MM-local-1. O [M&M Pack v1](mm-pack-v1.md) contém o DDS específico da auditoria sintética. As alterações no editor não recriam esse DDS automaticamente. O contrato v1 permanece fechado para proteger compatibilidade, procedência e integridade. Dados de pesquisa, malhas e notas ficam separados do ZIP.
-9. Consulte **Compatibilidade PS5** e o [diagnóstico](COMPATIBILITY_MATRIX.md). Nenhuma ação de instalação ou execução em console faz parte do Material Studio.
+9. Em **Produção DDS local**, instale o codificador opcional conforme o guia, ajuste a região e gere o DDS. Selecione um mip para comparar com a base congelada em 2D ou no visor e baixe o DDS, o pacote v2 ou as métricas. [DDS e M&M Pack v2](MM_PACK_V2.md)
+10. Consulte **Compatibilidade PS5** e o [diagnóstico](COMPATIBILITY_MATRIX.md). Nenhuma ação de instalação ou execução em console faz parte do Material Studio.
 
 O seletor de fotos mantém as regras de autorização existentes. Nos ensaios desta sessão só foram utilizados arte sintética e recursos técnicos da cópia local. A importação de modelo aceita apenas GLB ou glTF autocontido, com os [limites do leitor](3D_PREVIEW.md).
 

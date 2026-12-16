@@ -2,6 +2,8 @@
 
 Revisão documental de 15/12/2026 (São Paulo) · PPSA38500 01.002.002 · firmware 13.60 e armazenamento M.2 informados pelo proprietário. Sem conexão ao console. A [matriz histórica](evidence-matrix.md) contém as evidências anteriores. Este complemento usa a escala A–F da missão de materiais.
 
+A revisão incremental de 16/12 manteve o estado dos provedores, das ocorrências e do fluxo no console. O novo DDS e o Pack v2 atingem nível D no PC. [Revisão de fontes](GOAL_UPSTREAM.md) · [Auditoria da produção](DDS_ENCODER_BENCH.md)
+
 **Decisão para a camiseta — bloqueada por falta de interface autorizada demonstrada.** Na amostra consultada nenhum projeto documentou os requisitos em conjunto. O diagnóstico não demonstra impossibilidade técnica. A compatibilidade de execução e restauração permanece não validada.
 
 A = camiseta na versão alvo, no console físico e por interface autorizada. B = outro recurso visual com evidência de uso em PS5. C = documentação para PS5 sem confirmação da camiseta. D = validação fora do jogo em PS5, por exemplo em PC. E = hipótese fundamentada. F = informação não verificada. A classificação se refere ao **resultado descrito**, nunca ao projeto inteiro.
@@ -37,7 +39,7 @@ Estado da API em 15/12/2026, datas abaixo em UTC. Foram consultados o relato e o
 | Critério | Estado medido | Evidência ainda necessária |
 |---|---|---|
 | PS5 nativo, título e patch | Referência documental parcial C | Contrato autorizado no mesmo título e patch para a classe da peça. |
-| Formato, mipmaps e controle | Validado em PC D no [ensaio histórico](COLOR.md) | Leitura no alvo com arte sintética e comparação visual frontal, lateral, a distância e sob luzes distintas. |
+| Formato, mipmaps e controle | Nível D no PC. [Ensaio histórico](COLOR.md) e [produção independente](MM_PACK_V2.md). | Leitura no alvo com arte sintética e comparação visual frontal, lateral, a distância e sob luzes distintas. |
 | Material, máscara e UV | Experimental E e desconhecido F | Proveniência do modelo, camada, UV efetiva e função dos canais na variante. |
 | Instalação, demais peças e restauração | Bloqueado F | Procedimento oficial e reversível, teste de integridade e retorno ao estado anterior, com controle marinho e demais referências. |
 | Origem e licença | Fontes e revisões acima | Autorização para o fluxo de personalização e versão compatível. |

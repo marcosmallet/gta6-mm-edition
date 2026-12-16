@@ -8,6 +8,7 @@ import {
   Scan,
   Shirt as ShirtIcon,
 } from "lucide-react";
+import DdsProduction, { type ProductionInput } from "./DdsProduction";
 import "./editor.css";
 
 /** Ilustração própria, sem geometria ou materiais do jogo. */
@@ -384,6 +385,10 @@ export default function Editor({
   const [synthetic, mark] = useState(!base);
   const [white, lockArea] = useState(!!useWhiteBase);
   const [packLevel, selectPack] = useState(-1);
+  const [ddsPreview, setDdsPreview] = useState(["", ""]);
+  useEffect(() => {
+    if (!studio) setDdsPreview(["", ""]);
+  }, [studio]);
   const out = useRef<HTMLCanvasElement>(null);
   const [pair, compare] = useState(["", ""]);
   const [show, setShow] = useState(true);
@@ -394,6 +399,7 @@ export default function Editor({
     resetHistory();
     lockArea(!!useWhiteBase);
     selectPack(-1);
+    setDdsPreview(["", ""]);
     set(useWhiteBase ? { ...defaults, ...printArea, alpha: false } : defaults);
     setPhoto(null);
     tell("");
@@ -525,6 +531,45 @@ export default function Editor({
     </label>
   );
   const area = source && bounds(source, p);
+  const ddsCanvas = source?.width === 1024 && source.height === 1024;
+  const ddsAligned = !!(
+    area &&
+    area.x >= 168 &&
+    area.y >= 16 &&
+    area.x + area.w <= 856 &&
+    area.y + area.h <= 1008
+  );
+  function captureDds(): ProductionInput {
+    if (!source || !area || !ddsCanvas || !ddsAligned)
+      throw Error("Ajuste a composição à região 1019.");
+    const image = canvas(1024, 1024);
+    const input = approved && p.template !== templates[0] ? photo : null;
+    draw(source, image, p, input ? keyColor(input, p.remove) : null, white);
+    let art: HTMLCanvasElement;
+    if (input) {
+      const scale = Math.min(1, 1024 / Math.max(input.width, input.height));
+      art = canvas(
+        Math.max(1, Math.round(input.width * scale)),
+        Math.max(1, Math.round(input.height * scale)),
+      );
+      art.getContext("2d")!.drawImage(input, 0, 0, art.width, art.height);
+    } else {
+      art = canvas(1024, 1024);
+      draw(
+        canvas(1024, 1024),
+        art,
+        { ...p, alpha: false, replace: false },
+        null,
+      );
+    }
+    return {
+      original: png(source),
+      modified: png(image),
+      art: png(art),
+      artwork: input ? "source-image" : "editor-layer",
+      area: [area.x, area.y, area.x + area.w, area.y + area.h],
+    };
+  }
   const exportNow = () => {
     if (source && area && out.current)
       onExport(png(source), png(out.current), area);
@@ -540,7 +585,10 @@ export default function Editor({
           Textura personalizada na prévia{" "}
           <select
             value={packLevel}
-            onChange={(e) => selectPack(Number(e.target.value))}
+            onChange={(e) => {
+              setDdsPreview(["", ""]);
+              selectPack(Number(e.target.value));
+            }}
           >
             <option value={-1}>Composição atual</option>
             {Array.from({ length: 9 }, (_, i) => (
@@ -560,18 +608,23 @@ export default function Editor({
       {studio && source && area && pair[0] && (
         <Suspense fallback={<p>Preparando visualizador local…</p>}>
           <GarmentPreview
-            original={pair[0]}
+            original={ddsPreview[1] || pair[0]}
             custom={
-              white && packLevel >= 0
+              ddsPreview[0] ||
+              (white && packLevel >= 0
                 ? "/api/quality/mip/" + packLevel
-                : pair[1]
+                : pair[1])
             }
-            area={[
-              (area.x * 1024) / source.width,
-              (area.y * 1024) / source.height,
-              ((area.x + area.w) * 1024) / source.width,
-              ((area.y + area.h) * 1024) / source.height,
-            ]}
+            area={
+              ddsPreview[0]
+                ? [168, 16, 856, 1008]
+                : [
+                    (area.x * 1024) / source.width,
+                    (area.y * 1024) / source.height,
+                    ((area.x + area.w) * 1024) / source.width,
+                    ((area.y + area.h) * 1024) / source.height,
+                  ]
+            }
           />
         </Suspense>
       )}
@@ -629,6 +682,20 @@ export default function Editor({
         </button>
       </div>
       {message && <p role="status">{message}</p>}
+      {studio && (
+        <DdsProduction
+          canGenerate={!!valid && ddsCanvas && ddsAligned}
+          canAlign={ddsCanvas}
+          aligned={ddsAligned}
+          align={() => edit(printArea)}
+          capture={captureDds}
+          activeMip={ddsPreview[0]}
+          preview={(mip, original) => {
+            selectPack(-1);
+            setDdsPreview([mip, mip ? (original ?? "") : ""]);
+          }}
+        />
+      )}
       <div className={preview ? "mm-preview" : "mm-work"}>
         {preview &&
           pair.map((art, i) => (

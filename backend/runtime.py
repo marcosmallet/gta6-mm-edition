@@ -8,7 +8,7 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException, Response
 
 from .capabilities import provider_checks
-from .evidence import REGISTRY
+from .evidence import GARMENT_EVIDENCE, REGISTRY
 from .mm_pack import (
     CREATED,
     DUAL_SHA,
@@ -82,6 +82,7 @@ def summary():
     result = {
         "context": asdict(ctx),
         "registry": REGISTRY,
+        "garment_evidence": GARMENT_EVIDENCE,
         "providers": [],
         "pack": None,
         "ready": False,
