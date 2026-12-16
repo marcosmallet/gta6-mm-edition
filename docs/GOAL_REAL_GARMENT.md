@@ -14,3 +14,9 @@ Branch `codex/mm-real-garment-validation` em `df43e056884e`. A meta é reproduzi
 Arte sintética, processamento local e acesso apenas de leitura às origens. A instalação, os saves e o console ficam fora do ensaio. Histórico e arquivos locais preexistentes foram preservados em outro checkout.
 
 [Progresso](GOAL_PROGRESS.md) · [Evidências da 1019 e da 674](TRACE_1019.md) · [Critérios para PS5](ps5-validation-gate.md)
+
+## Resultado
+
+O fluxo local foi entregue e testado em arte sintética, incluindo a geração privada sobre a base 1019 autenticada. O DDS foi reproduzido no Windows e no WSL. A 674 foi conferida byte a byte, e o Pack v1 passou pelos testes existentes. O novo pacote guarda a composição rasterizada e os hashes para repetir a auditoria.
+
+As frentes de pesquisa, UV e materiais registraram separadamente os campos conhecidos, as hipóteses e a procedência do modelo. Continua pendente o vínculo autorizado entre a variante, o kit e a malha. A próxima ação depende desse catálogo ou de um GLB acompanhado da cadeia. A homologação do PS5 exige ainda uma interface compatível e autorizada. [Auditoria final](GOAL_COMPLETION_REPORT.md)

@@ -7,6 +7,7 @@
 | ISPC Texture Compressor · ispc-texcomp 1.0.1 | Codificação BC7 por blocos, perfis com alfa, wheels Windows e Linux x86-64. Licença MIT e proveniência da publicação na revisão `f30953391a9b6c619a4dc2a9e3c1cf19ae4bee9f`. | Usado no fluxo, com wheel verificado por hash e leitura independente no Pillow. [Distribuição](https://pypi.org/project/ispc-texcomp/1.0.1/) · [Licença](https://github.com/K0lb3/ispc_texcomp_py/blob/master/LICENSE) |
 | DirectXTex | CLI com BC7 e modo CPU. Tem caminho Windows simples e biblioteca MIT. | Alternativa para comparação externa. Não executada nesta etapa. [Texconv](https://github.com/microsoft/DirectXTex/wiki/Texconv) · [Licença](https://github.com/microsoft/DirectXTex/blob/main/LICENSE) |
 | Compressonator | Codecs CPU, BC7 RGBA e mipmaps em Windows e Linux. | Alternativa documentada. Sem medição comparável neste ambiente. [AMD GPUOpen](https://gpuopen.com/compressonator/) · [CLI](https://compressonator.readthedocs.io/en/latest/command_line_tool/commandline.html) |
+| Rust · intel_tex_2 0.5.0 | Binding MIT ou Apache-2.0 para os mesmos kernels ISPC, com perfil BC7 para alfa. | Alternativa para um executável dedicado. Neste Studio Python exigiria outra integração ou um processo auxiliar. [API Rust](https://docs.rs/intel_tex_2/latest/intel_tex_2/bc7/index.html) · [Licença](https://docs.rs/crate/intel_tex_2/latest/source/Cargo.toml.orig) |
 | OpenRage 0.2.0 | A ajuda da CLI autenticada oferece BC7 para importação e recodificação em dicionários. A integração anterior usa o comando do TTPF e a conferência por DDS. | Conservado para ler a referência e a 674. Nenhum contêiner intermediário é necessário com o codificador por blocos. [OpenRage](OPENRAGE.md) |
 | Pillow 13.0.0 | Decodifica BC7. Os formatos comprimidos com suporte de gravação não incluem BC7. | Decodificador independente de todos os níveis. [Implementação](https://pillow.readthedocs.io/en/stable/_modules/PIL/DdsImagePlugin.html) |
 
@@ -19,6 +20,8 @@ rtk proxy .venv/Scripts/python.exe -m scripts.benchmark_dds --profile alpha_fast
 ~~~
 
 Cada diretório leva um relatório JSON e pranchas reais dos nove mips decodificados em preto e branco. A bancada usa texto, linhas de 1 a 8 pixels, quadriculado, círculos, gradiente RGB e alfa. Há uma arte de alto contraste e outra de baixo contraste. Os dados abaixo comparam a compressão ao nível RGBA filtrado correspondente. Comparações de filtro entre níveis também exigem leitura das pranchas.
+
+![Prancha sintética do perfil de produção em fundo preto e branco](screens/dds-production-contact.png)
 
 | Filtro · perfil alpha_fast | Arte colorida · menor SSIM no branco | Arte de baixo contraste · menor SSIM no branco |
 |---|---:|---:|
