@@ -38,7 +38,7 @@ export default function DdsProduction({
     available: boolean;
     message?: string;
   }>();
-  const [filter, setFilter] = useState("bilinear");
+  const [filter, setFilter] = useState("box");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [url, setUrl] = useState("");
@@ -118,8 +118,8 @@ export default function DdsProduction({
             onChange={(e) => setFilter(e.target.value)}
             disabled={busy}
           >
+            <option value="box">Box (padrão)</option>
             <option value="bilinear">Bilinear</option>
-            <option value="box">Box</option>
             <option value="bicubic">Bicubic</option>
             <option value="lanczos">Lanczos</option>
           </select>
