@@ -16,7 +16,11 @@ DDS_BYTES = 1_398_244
 CANVAS = (1024, 1024)
 ENCODER_VERSION = "1.0.1"
 PROFILE = "alpha_fast"
-DEFAULT_FILTER = "bilinear"
+# BOX (média de área) é o padrão desde 17/12/2026: na carta sintética de
+# backend/mip_legibility.py preserva traço de 16 px em 64x64 (demais: 32 px)
+# e a massa de alfa com deriva máxima ~17x menor que bilinear/bicubic/
+# lanczos. Bilinear segue selecionável; ver docs/MIP_LEGIBILITY.md.
+DEFAULT_FILTER = "box"
 TAIL_PROFILES = ("alpha_veryfast", "alpha_basic", "alpha_slow")
 FILTERS = {
     "box": Image.Resampling.BOX,
