@@ -4,7 +4,7 @@
 
 O usuário autorizou baixar nove TTPF de personagens e os RPF auxiliares via FTP da cópia em execução. A operação usou LIST e RETR. A seleção fechada está em scripts/copy_assets.py. Destino em D:\GTA6\PPSA38500 e evidências privadas em D:\GTA6\MM-transfer. A primeira transferência não incluiu eboot.bin, credenciais, saves ou pacote completo de instalação. O servidor web permanece no loopback. A pasta de projetos existente foi mantida no perfil local. O conteúdo dos jogos e as miniaturas ficaram fora do Git.
 
-Cada arquivo tem o tamanho conferido com a listagem FTP. O script calcula SHA-256 durante a recepção, sincroniza o destino e relê o arquivo para conferir o hash antes de publicar a cópia local. O manifesto registra o resultado em manifest.json. O PS5 não forneceu um hash independente. Não se pode afirmar autenticidade pelo hash local. O script de cópia não deve ser iniciado de novo sem autorização. Não execute duas instâncias concorrentes.
+Cada arquivo tem o tamanho conferido com a listagem FTP. O script calcula SHA-256 durante a recepção, sincroniza o destino e relê o arquivo para conferir o hash antes de publicar a cópia local. O manifesto registra o resultado em manifest.json. O PS5 não forneceu um hash independente. Não se pode afirmar autenticidade pelo hash local. Não execute duas instâncias concorrentes.
 
 ## Resultado da transferência
 
@@ -31,7 +31,7 @@ O arquivo data/ttdb/peds/decorations_2_3.ttpf, entrada decimal 912, hash_8F38068
 
 ## Ensaio isolado no HD
 
-scripts/probe_outline.py foi executado uma vez. O ensaio exige o perfil e a entrada observados. Não substitui o arquivo de origem. Emite uma nova pasta probe com nome aleatório e escreve uma cópia completa de 2,63 GB que não deve ser distribuída. O editor geral continua limitando a escrita de TTPF a 256 MiB. O script permite testar somente este caso com estrutura e região verificadas.
+scripts/probe_outline.py foi executado uma vez. O ensaio exige o perfil e a entrada observados. Não substitui o arquivo de origem. Emite uma nova pasta probe com nome aleatório e escreve uma cópia completa de 2,63 GB. O editor geral continua limitando a escrita de TTPF a 256 MiB. O script permite testar somente este caso com estrutura e região verificadas.
 
 Foi usada tinta verde uniforme e o desenho M&M TEST 001 no alfa, em lugar da arte de contorno. A região foi [44,168,980,856] com bordas finais exclusivas. Os arquivos privados do ensaio estão em D:\GTA6\MM-transfer\probe-cd23b694fd8a. Abra comparison.png para comparar os PNGs decodificados sobre branco e validation.json para as métricas. O arquivo test.ttpf não é um instalador.
 

@@ -8,4 +8,4 @@ Para verificar a reconstrução local, execute na raiz, substituindo o caminho p
 rtk proxy .venv\Scripts\python.exe scripts\check_package.py "E:\MMStudio-data\ID_DA_EXPORTACAO"
 ~~~
 
-Simular transferência verifica o hash e registra simulation.json. O espaço remoto permanece desconhecido. O teste FTP é opcional e recebe apenas a saudação, sem login. Não existe envio nem instalação. O ZIP é um formato interno de comparação e não tem compatibilidade de carregamento demonstrada. Um arquivo TTPF reconstruído inclui dados da cópia original e deve permanecer privado.
+Simular transferência verifica o hash e registra simulation.json. O espaço remoto permanece desconhecido. O teste FTP é opcional e recebe apenas a saudação, sem login. O ZIP é um formato interno de comparação e não tem compatibilidade de carregamento demonstrada. Um arquivo TTPF reconstruído inclui dados da cópia original.

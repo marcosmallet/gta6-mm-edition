@@ -15,4 +15,4 @@ Combine parte do nome e do caminho com resolução no formato `1024x1024`, favor
 
 Compare R, G, B e A individualmente antes de editar. Um canal alfa com estruturas complexas pode carregar outras informações. Não deduza a função de um canal pela aparência. Procure a referência do material ao recurso na ferramenta de origem e anote qual variante a utiliza.
 
-A seleção para ZIP admite até 24 imagens, com até 128 MiB de conteúdo PNG. O ZIP reúne cópias de visualização sem EXIF e serve apenas à inspeção local. Não distribua essas imagens. Elas não preservam compressão DDS, mipmaps, perfil de cor ou metadados do jogo. Use a exportação da personalização separadamente.
+A seleção para ZIP admite até 24 imagens, com até 128 MiB de conteúdo PNG. O ZIP reúne cópias de visualização sem EXIF e serve apenas à inspeção local. Elas não preservam compressão DDS, mipmaps, perfil de cor ou metadados do jogo. Use a exportação da personalização separadamente.

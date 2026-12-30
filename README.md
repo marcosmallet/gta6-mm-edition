@@ -10,10 +10,10 @@ Com o codificador opcional, a composição gera um DDS BC7 sRGB com nove mipmaps
 
 Abra **Iniciar.cmd** e entre em [localhost](http://127.0.0.1:8765). O [guia inicial](docs/QUICK_START.md) mostra como testar sem o jogo. Veja também [instalação](docs/INSTALLATION.md), [pesquisa](docs/RESEARCH.md), [compatibilidade](docs/COMPATIBILITY.md), [testes](docs/TEST_REPORT.md) e [próximos passos](docs/NEXT_STEPS.md).
 
-Para conferir **M&M TEST 001** com o HD conectado, abra **Validação → Runtime Compatibility → Run Simulator**. O teste verifica o arquivo local antes e depois do ciclo. **Evidence Registry** mostra por que os três provedores de PS5 estão bloqueados. O [ensaio opcional em C++17](docs/native-check.md) também compara os bytes das duas peças nas três fases no PC. Consulte o [relatório de validação](docs/runtime-report.md), o [simulador](docs/runtime-providers.md), o [M&M Pack v1](docs/mm-pack-v1.md), a [matriz de evidências](docs/evidence-matrix.md) e os [critérios de homologação](docs/ps5-validation-gate.md).
+Para conferir **M&M TEST 001** com o HD conectado, abra **Validação → Runtime Compatibility → Run Simulator**. O teste verifica o arquivo local antes e depois do ciclo. **Evidence Registry** mostra o estado dos três provedores de PS5. O [ensaio opcional em C++17](docs/native-check.md) também compara os bytes das duas peças nas três fases no PC. Consulte o [relatório de validação](docs/runtime-report.md), o [simulador](docs/runtime-providers.md), o [M&M Pack v1](docs/mm-pack-v1.md), a [matriz de evidências](docs/evidence-matrix.md) e os [critérios de homologação](docs/ps5-validation-gate.md).
 
 Abra o [laboratório de estampas](http://127.0.0.1:8765/lab/index.html) para experimentar a injeção de dependência com duas camisetas sintéticas. Também funciona [diretamente no navegador](public/lab/index.html), com o Studio fechado. Consulte o [guia do exercício](docs/laboratorio-local.md) e o [estudo de memória e callbacks em C++17](docs/estudo-memoria.md).
 
 ![Painel em ambiente sintético](docs/screens/painel.png)
 
-A instalação usa internet para obter dependências. A edição ocorre no computador. Não publique o workspace, os projetos nem as exportações. A ferramenta não instala mods, não executa o jogo e não altera o PS5. Consulte [segurança](docs/SECURITY.md) e [licenças de terceiros](docs/THIRD_PARTY_LICENSES.md).
+A instalação usa internet para obter dependências. A edição ocorre no computador. Consulte [segurança](docs/SECURITY.md) e [licenças de terceiros](docs/THIRD_PARTY_LICENSES.md).
