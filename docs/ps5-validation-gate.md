@@ -1,6 +1,6 @@
 # Critérios de homologação no PS5
 
-**Decisão em 12/12/2026 — bloqueado.** O único provedor executável do Studio é o simulador local. O pacote M&M Pack v1 serve para o PC. Nenhuma ação no console faz parte desta entrega.
+O único provedor executável do Studio é o simulador local. O pacote M&M Pack v1 serve para o PC.
 
 ## O que o diagnóstico permite concluir
 
@@ -21,14 +21,13 @@ Consulte **Evidence Registry** para conferir as versões e os limites das fontes
 1. Exigir uma publicação versionada com API documentada, licença e procedência verificáveis. A documentação deve cobrir o PS5 nativo, PPSA38500 01.002.002 e a instalação PKG. Verificar a adequação ao firmware informado 13.60 e ao SSD M.2.
 2. Confirmar que a API identifica `data/ttdb/peds/decorations_3_3.ttpf` e permite selecionar a entrada 1019, chave `9AD9A9CD2697B2E7`, preservando a entrada 674, chave `670891C1CAFD29E3`. Exigir compatibilidade com BC7 UNORM sRGB de 1024 × 1024 e nove níveis. Se houver formato próprio, exigir sua especificação e um validador.
 3. Exigir prova de preservação da instalação, desativação reversível e diagnóstico que rejeite outra versão. A evidência precisa cobrir o arquivo de roupas e a versão alvo.
-4. Revisar o adaptador em separado, com testes de recusa, limpeza e recuperação. Manter os controles de envio ausentes até concluir a revisão. Qualquer teste no aparelho depende de autorização explícita para esse novo escopo.
+4. Revisar o adaptador em separado, com testes de recusa, limpeza e recuperação.
 
-## Critérios de uma futura sessão autorizada
+## Critérios de uma futura sessão
 
-- Modo história offline, sem fotografias e sem gravações em saves. Registrar a versão observada e o SHA-256 original da instalação antes da sessão. O hash do arquivo do HD só comprova o estado do HD.
+- Registrar a versão observada e o SHA-256 original da instalação antes da sessão. O hash do arquivo do HD só comprova o estado do HD.
 - Somente M&M TEST 001 na Drip Drops branca. Conferir frente e costas, distâncias, luz interna e externa, troca de peças e cenas. A azul-marinho 674 e as demais roupas devem manter o aspecto original.
-- Interromper diante de travamento, SIGBUS, desligamento, atraso persistente de texturas, ausência de geometria, erro de armazenamento, alteração indevida de outras peças, do original ou de saves. Registrar a falha e manter a integração bloqueada.
+- Interromper diante de travamento, SIGBUS, desligamento, atraso persistente de texturas, ausência de geometria, erro de armazenamento, alteração indevida de outras peças, do original ou de saves. Registrar a falha.
 - Exigir retorno visual ao original após desativação e reinício, sem reinstalação, com o mesmo SHA-256 da instalação e sem resíduos. Documentar o resultado em sessões independentes antes de marcar a peça como homologada.
-- Fotografias permanecem fora do pacote v1. O uso futuro exige validação visual concluída, autorização própria e processamento local privado.
 
 Os resultados de [simulação](runtime-report.md) não satisfazem os critérios de renderização nem de restauração no aparelho. Ver o [protocolo geral](PS5_VALIDATION.md).

@@ -27,10 +27,10 @@ Em 12/12/2026 a CLI exportou 1.716 arquivos DDS do original e 1.716 da cópia, s
 
 Só o arquivo 1019.dds mudou. As duas exportações têm cabeçalho DDS DX10, BC7 sRGB e nove níveis quadrados de 1024 a 4 pixels. O script verificou o tamanho de cada nível pela quantidade de blocos BC7 e comparou os hashes de cada faixa. Todos os nove níveis diferiram na entrada 1019. Esse resultado mede a diferença na saída do leitor do OpenRage. Não comprova como o jogo interpreta os níveis nem a aparência de perto ou de longe.
 
-As exportações ficam em diretórios temporários no HD. A evidência audit-dds.json fica junto ao teste. O painel mostra o resultado histórico associado aos dois hashes. O leitor não acessa o console.
+As exportações ficam em diretórios temporários no HD. A evidência audit-dds.json fica junto ao teste. O painel mostra o resultado histórico associado aos dois hashes.
 
 ## Pacote de arte
 
-O MM-TEST-001.zip gerado contém apenas stamp.png, com 688 × 992 pixels, e manifest.json. O desenho sintético foi criado em tela limpa para excluir os canais de cor invisíveis da textura original. A substituição do retângulo, inclusive dos pixels transparentes, sobre a base local reproduziu todos os bytes RGBA do PNG de teste de 1024 × 1024. O primeiro ZIP verificado tem 23.740 bytes. Trata-se de um formato interno de arte, sem instalador ou compatibilidade de carregamento no PS5. Não transferir o ZIP ao aparelho.
+O MM-TEST-001.zip gerado contém apenas stamp.png, com 688 × 992 pixels, e manifest.json. O desenho sintético foi criado em tela limpa para excluir os canais de cor invisíveis da textura original. A substituição do retângulo, inclusive dos pixels transparentes, sobre a base local reproduziu todos os bytes RGBA do PNG de teste de 1024 × 1024. O primeiro ZIP verificado tem 23.740 bytes. Trata-se de um formato interno de arte, sem instalador ou compatibilidade de carregamento no PS5.
 
 A prévia é um recorte sobre branco. Não houve envio ao console. Para avançar, verificar compatibilidade de carregamento e restauração na versão nativa, depois conferir posição, leitura, cores, distância e outras roupas no jogo com a arte sintética antes de usar fotos.

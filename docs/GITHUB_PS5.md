@@ -22,4 +22,4 @@ Buscas públicas por PPSA38500, 01.002.002, TTPF, decorations_3_3.ttpf e 9AD9A9C
 
 ## Próximo critério
 
-Pedir evidência ao autor do LeonidaID de teste no PS5 nativo com texturas de vestuário em 01.002.002, compatibilidade com o formato e restauração verificada. O [rascunho em inglês](LEONIDAID_QUESTION.md) ficou local. Não publicar arquivos do jogo, fotos, endereços ou configurações privadas. Manter a arte sintética até o [protocolo de homologação](PS5_VALIDATION.md) ser concluído.
+Pedir evidência ao autor do LeonidaID de teste no PS5 nativo com texturas de vestuário em 01.002.002, compatibilidade com o formato e restauração verificada. O [rascunho em inglês](LEONIDAID_QUESTION.md) ficou local.

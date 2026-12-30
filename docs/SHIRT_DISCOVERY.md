@@ -18,7 +18,7 @@ A referência descrita é a Camiseta Vice City Contorno Branco, de manga curta, 
 
 ## Antes da homenagem
 
-Determine se a arte está em uma textura base, decal, máscara ou composição. Se for máscara ou houver canais com função desconhecida, interrompa a conversão e mantenha apenas a prévia PNG. Preserve materiais, mapas auxiliares e geometria. Só avance para as fotos após validar **M&M TEST 001** no jogo por uma via compatível e autorizada. Confira também a variante azul e registre a restauração.
+Determine se a arte está em uma textura base, decal, máscara ou composição. Se for máscara ou houver canais com função desconhecida, interrompa a conversão e mantenha apenas a prévia PNG. Preserve materiais, mapas auxiliares e geometria. Confira também a variante azul e registre a restauração.
 
 
 ## Consulta à tabela distribuída
