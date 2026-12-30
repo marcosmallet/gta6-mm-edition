@@ -13,6 +13,5 @@ etapas intermediárias (evidência D/E), nunca sucesso nativo.
 
 Prioridades iniciais: 45% alternativas de integração, 25% M&M Texture Bridge,
 15% ferramentas externas, 10% provas de conceito/testes, 5% geometria e
-materiais. Limites: sem acesso remoto ao console, sem binários desconhecidos,
-sem operações destrutivas, sem contorno de proteções, fotos familiares
-privadas e arte sintética (M&M TEST 001) nos experimentos.
+materiais. Fotos familiares privadas e arte sintética (M&M TEST 001) nos
+experimentos.
