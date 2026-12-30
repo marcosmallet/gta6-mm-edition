@@ -38,7 +38,7 @@ class IntegrationMatrixTest(unittest.TestCase):
         for assessment in rank(self.alternatives):
             self.assertFalse(assessment.gate_passed, assessment.id)
             self.assertTrue(assessment.gate_failures, assessment.id)
-        self.assertEqual(report()["native_integration"], "blocked")
+        self.assertEqual(report()["native_integration"], "not_implemented")
 
     def test_lab_scores_highest_but_is_not_native(self):
         ranking = rank(self.alternatives)
@@ -130,9 +130,9 @@ class IntegrationMatrixTest(unittest.TestCase):
             report([hypothetical])["native_integration"], "eligible"
         )
 
-    def test_markdown_keeps_native_blocked(self):
+    def test_markdown_keeps_native_state(self):
         text = to_markdown()
-        self.assertIn("Integração nativa: blocked", text)
+        self.assertIn("Integração nativa: not_implemented", text)
         self.assertIn("Laboratório gráfico independente (PC)", text)
 
 

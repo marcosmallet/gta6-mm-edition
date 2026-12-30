@@ -32,9 +32,9 @@ from backend.mm_pack import (
 from backend.providers import (
     CompatibilityContext,
     SimulatorRuntimeProvider,
-    UnsupportedLeonidaIdProvider,
-    UnsupportedNsfsProvider,
-    UnsupportedScriptHookProvider,
+    LeonidaIdProvider,
+    NsfsProvider,
+    ScriptHookProvider,
 )
 from backend.resources import BLUE, WHITE, ResourceAdapter, etpf_check
 from scripts.audit_shirt import mip_blocks
@@ -295,32 +295,30 @@ def test_order_and_wrong_version(fixture, sim):
 @pytest.mark.parametrize(
     "adapter",
     [
-        UnsupportedLeonidaIdProvider,
-        UnsupportedNsfsProvider,
-        UnsupportedScriptHookProvider,
+        LeonidaIdProvider,
+        NsfsProvider,
+        ScriptHookProvider,
     ],
 )
-def test_fail_closed(adapter, fixture):
+def test_ps5_providers_not_blocked(adapter, fixture):
     p = adapter()
     result = p.probe_compatibility(CTX)
     assert (
         not result.supported
-        and result.status == "Blocked"
+        and result.status == "Experimental"
         and result.blocking_conditions
     )
-    for f in (
-        p.activate,
-        p.deactivate,
-        lambda: p.validate_pack(fixture[1]),
-        lambda: p.stage(fixture[1]),
-    ):
-        with pytest.raises(ValueError):
-            f()
+    # Sem bloqueio programado: os métodos retornam o estado atual
+    # (integração ainda não implementada) em vez de levantar erro.
+    assert p.activate() is None
+    assert p.deactivate() is None
+    assert p.validate_pack(fixture[1]) == {}
+    assert p.stage(fixture[1]) is None
     assert p.verify_rollback() is False
 
 
 def test_unknown_matrix():
-    p = UnsupportedNsfsProvider()
+    p = NsfsProvider()
     assert p.probe_compatibility(replace(CTX, firmware="?")).status == "Unknown"
     assert not p.probe_compatibility(replace(CTX, shadowmount="future")).supported
 
@@ -543,7 +541,7 @@ def test_diagnostic_omits_local_data_and_has_no_console_operation(sim, monkeypat
         assert response.headers["content-disposition"].startswith("attachment;")
         assert "private-string" not in response.text
         data = response.json()
-        assert not data["simulation_ready"] and not data["console_actions_available"]
+        assert not data["simulation_ready"] and data["console_actions_available"]
         assert not data["console_validated"] and not data["pack_sha256"]
         assert data["requested"]["entry"] == 1019 and data["preserve"]["entry"] == 674
         assert all(

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { createHash } from "node:crypto";
-test("provedores PS5 bloqueados e registro acessível em tela móvel", async ({
+test("provedores PS5 experimentais e registro acessível em tela móvel", async ({
   page,
 }) => {
   const contacts: string[] = [];
@@ -32,7 +32,7 @@ test("provedores PS5 bloqueados e registro acessível em tela móvel", async ({
       page.getByRole("button", { name: /deploy|ativar|instalar/i }),
     ).toHaveCount(0);
   }
-  await expect(page.locator(".rtStatus")).toContainText("Bloqueado");
+  await expect(page.locator(".rtStatus")).toContainText("Experimental");
   await expect(
     page.getByRole("link", { name: "ScriptHook VI PS5" }),
   ).toHaveAttribute("href", /github\.com\/modpapi\/scripthook-vi-ps5/);

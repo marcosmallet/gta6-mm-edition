@@ -383,7 +383,7 @@ def to_markdown() -> str:
          "observação autorizada dos 12 patches decide a semântica do "
          "alfa — e, com ela, se a arte precisa de fundo sob a "
          "transparência, de alfa binário ou de pré-multiplicação. "
-         "Até lá, hipóteses seguem E e a integração nativa, bloqueada."),
+         "Até lá, hipóteses seguem E e a integração nativa ainda não implementada."),
         "",
     ]
     return "\n".join(lines)

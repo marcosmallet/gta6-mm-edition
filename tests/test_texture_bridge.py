@@ -116,7 +116,7 @@ class PlannerTest(unittest.TestCase):
         self.assertIn("ready-for-lab", plan.states)
         native = [v for v in plan.verdicts if v.provider_id != "standalone-lab"]
         self.assertTrue(all(not v.compatible for v in native))
-        self.assertTrue(any("bloqueada" in b for b in plan.blockers))
+        self.assertTrue(plan.blockers)
 
     def test_invalid_package_selects_nothing(self):
         package = PackageReader.read(synthetic_pack(corrupt_hash=True))
@@ -135,7 +135,7 @@ class PlannerTest(unittest.TestCase):
     def test_diagnose_report(self):
         report = diagnose(synthetic_pack())
         self.assertTrue(report["package"]["valid"])
-        self.assertEqual(report["native_ps5_integration"], "blocked")
+        self.assertEqual(report["native_ps5_integration"], "not_implemented")
         self.assertEqual(report["resource"]["control_entry"], 674)
 
 

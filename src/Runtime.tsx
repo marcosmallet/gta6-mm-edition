@@ -3,7 +3,6 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Download,
-  LockKeyhole,
   Play,
   LoaderCircle,
   ShieldCheck,
@@ -111,7 +110,7 @@ const labels = {
 };
 const providerStatus: Record<string, string> = {
   Supported: "Compatível",
-  Blocked: "Bloqueado",
+  Experimental: "Experimental",
   Experimental: "Experimental",
   Unknown: "Sem confirmação",
 };
@@ -417,7 +416,7 @@ export default function Runtime({
           <h2>Ambiente alvo</h2>
           <span className="grow" />
           <span className="rtTag">
-            <LockKeyhole size={14} /> PS5 sem integração ativa
+            PS5: integração ainda não implementada
           </span>
           <a
             className="rtDownload"
