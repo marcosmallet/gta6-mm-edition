@@ -6,7 +6,7 @@ mede prontidão documental para a missão; ela **nunca** desbloqueia a
 integração nativa sozinha. O portão (``gate``) exige, em conjunto, âmbito
 PS5, versão alvo, textura de vestuário, preservação do controle 674,
 restauração, estabilidade e evidência A/B. Sem isso, o veredito permanece
-bloqueado, qualquer que seja a nota.
+não elegível, qualquer que seja a nota.
 
 Alvo: PPSA38500, 01.002.002, FW 13.60, entrada 1019, controle 674,
 arte sintética. Nenhuma operação no console é descrita ou executada aqui.
@@ -453,11 +453,11 @@ def report(alternatives: list[Alternative] | None = None) -> dict:
         "ranking": [asdict(a) for a in assessments],
         "best_native": asdict(max(native, key=lambda a: a.total)) if native else None,
         "native_integration": (
-            "eligible" if any(a.gate_passed for a in native) else "blocked"
+            "eligible" if any(a.gate_passed for a in native) else "not_implemented"
         ),
         "note": (
             "Nota mede prontidão documental. Nenhuma alternativa passa no "
-            "portão; integração nativa permanece bloqueada e nenhuma "
+            "portão; integração nativa ainda não implementada e nenhuma "
             "evidência foi elevada sem prova."
         ),
     }
@@ -486,7 +486,7 @@ def to_markdown(data: dict | None = None) -> str:
         lines.append(
             f"| {index} | {item['display_name']} | {item['scope']} | "
             f"{item['evidence']} | {item['total']} | "
-            f"{'aprovado' if item['gate_passed'] else 'bloqueado'} |"
+            f"{'aprovado' if item['gate_passed'] else 'não elegível'} |"
         )
     lines += ["", (f"**Integração nativa: {data['native_integration']}.** "
               f"{data['note']}"), ""]

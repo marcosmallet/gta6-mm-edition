@@ -292,6 +292,6 @@ GARMENT_EVIDENCE = [
         "result": "Execução real da camiseta e restauração ainda sem validação.",
         "limitation": "O Pack v2 permanece um artefato de desenvolvimento local.",
         "date": "2026-12-16",
-        "test": "tests/runtime.spec.ts · provedores bloqueados",
+        "test": "tests/runtime.spec.ts · provedores PS5",
     },
 ]

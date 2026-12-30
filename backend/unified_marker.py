@@ -792,7 +792,7 @@ def to_markdown() -> str:
          "textura e uma foto com quadrilátero geométrico, em vez de "
          "três marcadores — e nenhuma dimensão é assumida para "
          "classificar as outras. Até lá, hipóteses seguem E e a "
-         "integração nativa, bloqueada."),
+         "integração nativa ainda não implementada."),
         "",
     ]
     return "\n".join(lines)

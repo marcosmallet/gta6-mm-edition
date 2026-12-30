@@ -148,7 +148,7 @@ class TextureLab:
     def diagnostics(self) -> dict:
         return {
             "evidence": "D",
-            "native_ps5_integration": "blocked",
+            "native_ps5_integration": "not_implemented",
             "budget_bytes": self.budget,
             "resident_bytes": sum(t.resident_bytes for t in self._textures.values()),
             "textures": {

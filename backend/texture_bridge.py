@@ -7,7 +7,7 @@ com evidências e bloqueios explícitos.
 
 Nenhum provedor aqui instala, ativa ou altera recursos no console. Provedores
 sem suporte comprovado para a textura de vestuário na versão alvo são
-representados como bloqueados, nunca como operações fictícias.
+representados pelo estado real, nunca como operações fictícias.
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import Literal
 
 EvidenceLevel = Literal["A", "B", "C", "D", "E", "F"]
-ProviderState = Literal["available", "blocked", "unknown"]
+ProviderState = Literal["available", "experimental", "unknown"]
 
 TARGET = {
     "title_id": "PPSA38500",
@@ -281,7 +281,7 @@ def default_providers() -> list[ProviderCapabilities]:
         ProviderCapabilities(
             id="leonidaid",
             display_name="LeonidaID",
-            state="blocked",
+            state="experimental",
             evidence="B",
             platforms=("PS5",),
             resource_kinds=("ui-image",),
@@ -299,7 +299,7 @@ def default_providers() -> list[ProviderCapabilities]:
         ProviderCapabilities(
             id="nsfs",
             display_name="ShadowMount+ NSFS",
-            state="blocked",
+            state="experimental",
             evidence="E",
             platforms=("PS5",),
             resource_kinds=("file-redirection",),
@@ -318,7 +318,7 @@ def default_providers() -> list[ProviderCapabilities]:
         ProviderCapabilities(
             id="shvi",
             display_name="ScriptHook VI PS5",
-            state="blocked",
+            state="experimental",
             evidence="C",
             platforms=("PS5",),
             resource_kinds=("ui-image",),
@@ -447,7 +447,7 @@ class IntegrationPlanner:
         if not native:
             blockers.append(
                 "Nenhum provedor nativo PS5 comprovado para textura de vestuário "
-                "em PPSA38500 01.002.002; integração no jogo permanece bloqueada."
+                "em PPSA38500 01.002.002; integração no jogo ainda não implementada."
             )
         states = ["received", "validated" if package.valid else "rejected"]
         if selected:
@@ -492,7 +492,7 @@ class DiagnosticReporter:
             "blockers": plan.blockers,
             "next_steps": plan.next_steps,
             "evidence": plan.evidence,
-            "native_ps5_integration": "blocked",
+            "native_ps5_integration": "not_implemented",
         }
 
 

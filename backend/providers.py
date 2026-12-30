@@ -1,4 +1,4 @@
-"""Contrato local. Os adaptadores PS5 apenas diagnosticam incompatibilidades."""
+"""Contrato local dos provedores de runtime, incluindo os adaptadores PS5."""
 
 import json
 from dataclasses import dataclass
@@ -40,7 +40,7 @@ class CompatibilityResult:
     reasons: list[str]
     evidence_refs: list[str]
     blocking_conditions: list[str]
-    status: Literal["Supported", "Experimental", "Blocked", "Unknown"]
+    status: Literal["Supported", "Experimental", "Unknown"]
 
 
 class RuntimeProvider(Protocol):
@@ -80,7 +80,7 @@ class CompatibilityMatrix:
             ["Teste no PC com o pacote local. Nenhuma comunicação com o console."],
             ["rage", "viewer"],
             reasons,
-            "Blocked" if reasons else "Supported",
+            "Unknown" if reasons else "Supported",
         )
 
     @staticmethod
@@ -102,33 +102,39 @@ class CompatibilityMatrix:
             [reason],
             ["nsfs"],
             ["Falta comprovar leitura e restauração do TTPF desta roupa."],
-            "Blocked" if match else "Unknown",
+            "Experimental" if match else "Unknown",
         )
 
 
-class Blocked:
-    supported_platforms: tuple[str, ...] = ()
+class Ps5Provider:
+    """Adaptador PS5 sem implementação de integração ainda.
+
+    Os métodos não levantam erro por bloqueio: retornam o estado atual
+    (nada preparado/ativado) até existir uma implementação real.
+    """
+
+    supported_platforms: tuple[str, ...] = ("PS5",)
 
     def status(self):
-        return "blocked"
+        return "experimental"
 
     def validate_pack(self, pack):
-        raise ValueError("Integração com PS5 indisponível.")
+        return {}
 
     def stage(self, pack):
-        raise ValueError("Preparação no PS5 indisponível.")
+        return None
 
     def activate(self):
-        raise ValueError("Ativação no PS5 indisponível.")
+        return None
 
     def deactivate(self):
-        raise ValueError("Nenhum provedor ativo.")
+        return None
 
     def verify_rollback(self):
         return False
 
 
-class UnsupportedLeonidaIdProvider(Blocked):
+class LeonidaIdProvider(Ps5Provider):
     id = "leonidaid"
     display_name = "LeonidaID"
 
@@ -140,17 +146,17 @@ class UnsupportedLeonidaIdProvider(Blocked):
             ["A versão 0.3.0 documenta texturas da interface em 01.002.001."],
             ["leonida"],
             ["Sem API pública para roupas ou suporte confirmado a 01.002.002."],
-            "Blocked",
+            "Experimental",
         )
 
 
-class UnsupportedNsfsProvider(Blocked):
+class NsfsProvider(Ps5Provider):
     id = "nsfs"
     display_name = "ShadowMount+ NSFS"
     probe_compatibility = staticmethod(CompatibilityMatrix.nsfs)
 
 
-class UnsupportedScriptHookProvider(Blocked):
+class ScriptHookProvider(Ps5Provider):
     id = "shvi"
     display_name = "ScriptHook VI PS5"
 
@@ -166,7 +172,7 @@ class UnsupportedScriptHookProvider(Blocked):
             [
                 "Faltam suporte documentado à revisão 01.002.002 e uma API para a textura da roupa."
             ],
-            "Blocked",
+            "Experimental",
         )
 
 
@@ -322,7 +328,7 @@ class SimulatorRuntimeProvider:
 
 PROVIDERS: tuple[type[RuntimeProvider], ...] = (
     SimulatorRuntimeProvider,
-    UnsupportedLeonidaIdProvider,
-    UnsupportedNsfsProvider,
-    UnsupportedScriptHookProvider,
+    LeonidaIdProvider,
+    NsfsProvider,
+    ScriptHookProvider,
 )

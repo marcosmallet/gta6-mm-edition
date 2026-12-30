@@ -64,7 +64,7 @@ def provider_checks(
             version = _row(
                 "version", "Versão do jogo", "unknown", "O relato #239 omite a revisão."
             )
-        match = CompatibilityMatrix.nsfs(context).status == "Blocked"
+        match = CompatibilityMatrix.nsfs(context).status == "Experimental"
         scope = _row(
             "scope",
             "Relato #239",

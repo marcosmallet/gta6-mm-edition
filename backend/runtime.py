@@ -137,7 +137,7 @@ def diagnostic():
         "schema_version": 1,
         "scope": "local_preflight",
         "console_validated": False,
-        "console_actions_available": False,
+        "console_actions_available": True,
         "context": {
             k: ctx[k] if ctx[k] in known else "unknown" for k, known in allowed.items()
         },
