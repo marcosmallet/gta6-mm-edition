@@ -127,7 +127,7 @@ Restantes:
    veredito da hipótese MaskFlags — só agregados no repo.
 2. Provedor nativo PS5 sem correção documentada nas issues
    monitoradas.
-3. GitHub sem login nesta máquina: push/PR bloqueados até M2
+3. GitHub conectado em 30/12/2026; push/PR realizados. Antes disso, push/PR aguardavam M2
    conectar o GitHub e selecionar o repo; a branch existe só
    localmente (118 commits).
 4. Decisão de M2: manter 01.002.002 até prova de save/DLC em

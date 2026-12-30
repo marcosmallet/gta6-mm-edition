@@ -20,7 +20,7 @@ A branch `codex/mm-real-garment-validation` parte de `df43e056884e`. O baseline 
 | Pack v1 e v2 | Validado | [Contrato v2](MM_PACK_V2.md) e [contrato v1](mm-pack-v1.md) | E2E anterior e novo, hash de cada componente, rejeição de corrupção e validação local | V2 classificado como PC, com `ps5_validated=false` |
 | Controle 674 e originais | Validado | Duas extrações 674 concordam byte a byte. Geração nova lê somente PNGs de entrada | Reexportação OpenRage 0.2.0 do TTPF original e da cópia anterior, 1.398.244 bytes cada | A produção atual opera no DDS e no workspace |
 | Regressões, build, lint e guias | Validado | Contagens abaixo e reprodução documentada | Suítes Windows, subconjunto no WSL e ensaio C++17 | Avisos existentes de tamanho do bundle e de descontinuação do cliente de teste |
-| Matriz e bloqueio do PS5 | Bloqueio externo registrado | [Matriz atualizada](COMPATIBILITY_MATRIX.md) e [critérios](ps5-validation-gate.md) | Registro de evidências e três provedores bloqueados conferidos em Playwright | Falta interface autorizada e reversível para o título e patch alvo |
+| Matriz do PS5 | Estado externo registrado | [Matriz atualizada](COMPATIBILITY_MATRIX.md) e [critérios](ps5-validation-gate.md) | Registro de evidências e três provedores experimentais conferidos em Playwright | Falta interface autorizada e reversível para o título e patch alvo |
 
 ## Evidência binária do ensaio
 
@@ -58,4 +58,4 @@ Commits locais da branch `codex/mm-real-garment-validation`.
 - `420da3c` · Material Studio, UV, hipóteses de material e testes do navegador.
 - O commit deste relatório registra a auditoria e as capturas sintéticas.
 
-Os commits e as capturas sintéticas estão no checkout local. Nenhum pacote privado ou recurso do jogo faz parte do diff. O nível final é D no PC e o estado de homologação PS5 permanece bloqueado.
+Os commits e as capturas sintéticas estão no checkout local. Nenhum pacote privado ou recurso do jogo faz parte do diff. O nível final é D no PC e o estado de homologação PS5 permanece em aberto.

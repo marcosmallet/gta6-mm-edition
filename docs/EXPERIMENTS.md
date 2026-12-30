@@ -8,7 +8,7 @@
 - Testes: 11 casos (DDS válido/inválido, hash corrompido, alegação
   `ps5_validated`, ZIP inválido, seleção de provedor, bloqueio nativo).
 - Resultado: somente o laboratório independente é compatível; provedores
-  PS5 conhecidos permanecem bloqueados com motivos explícitos.
+  PS5 conhecidos estão como experimentais, com motivos explícitos.
 - Limitações: validação estrutural; nenhuma prova de carregamento no jogo.
 - Próximo passo: laboratório gráfico independente com ciclo de vida completo.
 

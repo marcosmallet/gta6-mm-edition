@@ -53,6 +53,6 @@ Adicionadas duas telas offline com três vinhetas, capas e seis fundos sintétic
 - Adicionadas as telas **Runtime Compatibility** e **Evidence Registry** ao Studio, com consulta local do perfil e sete fontes versionadas.
 - Criado o [M&M Pack v1](docs/mm-pack-v1.md) reproduzível com DDS, prévia, auditoria de alfa e níveis, hashes e manifesto de restauração. O ZIP anterior de arte continua disponível separadamente.
 - Incorporada uma segunda leitura opcional pelo TTPF Viewer 0.6.0 e uma verificação da tabela ETPF. A CLI de edição continua sendo o OpenRage 0.2.0.
-- Adicionados o contrato dos [provedores](docs/runtime-providers.md), a matriz de compatibilidade, o simulador local e a conferência do original no HD. Os adaptadores LeonidaID e NSFS permanecem bloqueados.
+- Adicionados o contrato dos [provedores](docs/runtime-providers.md), a matriz de compatibilidade, o simulador local e a conferência do original no HD. Os adaptadores LeonidaID e NSFS foram registrados como experimentais.
 - Mantido o banco SQLite existente, sem migração nem reindexação. Nenhum arquivo do jogo foi incluído no repositório.
 - Adicionados 51 testes. Consulte os [resultados e limites](docs/runtime-report.md).

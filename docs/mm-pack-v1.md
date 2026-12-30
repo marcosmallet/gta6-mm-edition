@@ -2,7 +2,7 @@
 
 ## Finalidade
 
-Pacote privado do Studio para M&M TEST 001 na Drip Drops Mascot branca. O arquivo de trabalho é `MM-TEST-001-v1.zip`. O ZIP de arte anterior, `MM-TEST-001.zip`, permanece separado. O formato v1 não é um instalador para PS5, um arquivo TT62 ou uma extensão habilitada pelo LeonidaID. Não publicar o DDS nem transferir o ZIP ao aparelho.
+Pacote privado do Studio para M&M TEST 001 na Drip Drops Mascot branca. O arquivo de trabalho é `MM-TEST-001-v1.zip`. O ZIP de arte anterior, `MM-TEST-001.zip`, permanece separado. O formato v1 não é um instalador para PS5, um arquivo TT62 ou uma extensão habilitada pelo LeonidaID.
 
 ~~~text
 mm-pack/

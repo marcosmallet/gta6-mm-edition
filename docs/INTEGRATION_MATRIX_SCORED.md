@@ -13,17 +13,17 @@ Alvo: PPSA38500 · 01.002.002 · FW 13.60 · entrada 1019 · controle 674 · art
 
 | # | Alternativa | Âmbito | Evidência | Nota | Portão |
 |---:|---|---|---|---:|---|
-| 1 | Laboratório gráfico independente (PC) | local-pc | D | 82 | bloqueado |
-| 2 | VI-Patch | ps5 | C | 28 | bloqueado |
-| 3 | kraken-mount | ps5 | C | 27 | bloqueado |
-| 4 | ShadowMountPlus (redirecionamento NSFS) | ps5 | E | 27 | bloqueado |
-| 5 | LeonidaID | ps5 | B | 25 | bloqueado |
-| 6 | ampr-emu-ng | ps5 | C | 23 | bloqueado |
-| 7 | LeonidaX | ps5 | C | 17 | bloqueado |
-| 8 | ML6 | ps5 | C | 15 | bloqueado |
-| 9 | ScriptHook VI PS5 | ps5 | F | 0 | bloqueado |
+| 1 | Laboratório gráfico independente (PC) | local-pc | D | 82 | não elegível |
+| 2 | VI-Patch | ps5 | C | 28 | não elegível |
+| 3 | kraken-mount | ps5 | C | 27 | não elegível |
+| 4 | ShadowMountPlus (redirecionamento NSFS) | ps5 | E | 27 | não elegível |
+| 5 | LeonidaID | ps5 | B | 25 | não elegível |
+| 6 | ampr-emu-ng | ps5 | C | 23 | não elegível |
+| 7 | LeonidaX | ps5 | C | 17 | não elegível |
+| 8 | ML6 | ps5 | C | 15 | não elegível |
+| 9 | ScriptHook VI PS5 | ps5 | F | 0 | não elegível |
 
-**Integração nativa: blocked.** Nota mede prontidão documental. Nenhuma alternativa passa no portão; integração nativa permanece bloqueada e nenhuma evidência foi elevada sem prova.
+**Integração nativa: not_implemented.** Nota mede prontidão documental. Nenhuma alternativa passa no portão; integração nativa ainda não implementada e nenhuma evidência foi elevada sem prova.
 
 ## Leitura e portão
 
@@ -47,7 +47,7 @@ Alvo: PPSA38500 · 01.002.002 · FW 13.60 · entrada 1019 · controle 674 · art
 - Portão de elegibilidade: âmbito PS5, evidência A/B, nota >= 80 e
   mínimos por critério (alvo 16, vestuário 20, preservação 15,
   restauração 15, estabilidade 10, documentação 5). Nenhuma
-  alternativa o cumpre; a integração nativa permanece bloqueada.
+  alternativa o cumpre; a integração nativa ainda não foi implementada.
 - Implementação: `backend/integration_matrix.py` (validação de pesos,
   limites, justificativa obrigatória para nota positiva, evidência F
   sem pontuação, ranking determinístico, lacuna até o portão e saída
