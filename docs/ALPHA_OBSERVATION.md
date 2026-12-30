@@ -17,4 +17,4 @@ Evidência D (ferramenta local, arte sintética). A semântica do alfa da entrad
 | `alpha_cutout_any` | classified | 41.581 |
 | `alpha_inverted_blend` | classified | 63.635 |
 
-Sem família inseparável: a menor margem passa de 15 RMSE, contra ≈2,4–2,7 da família direta/tint dos canais RGB. Uma observação autorizada dos 12 patches decide a semântica do alfa — e, com ela, se a arte precisa de fundo sob a transparência, de alfa binário ou de pré-multiplicação. Até lá, hipóteses seguem E e a integração nativa, bloqueada.
+Sem família inseparável: a menor margem passa de 15 RMSE, contra ≈2,4–2,7 da família direta/tint dos canais RGB. Uma observação autorizada dos 12 patches decide a semântica do alfa — e, com ela, se a arte precisa de fundo sob a transparência, de alfa binário ou de pré-multiplicação. Até lá, hipóteses seguem E e a integração nativa ainda não implementada.

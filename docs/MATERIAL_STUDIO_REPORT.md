@@ -46,7 +46,7 @@ Os tempos diretos do catálogo, grafo e relatório excluem HTTP e a renderizaç�
 | Experimental | Prévia genérica, calibração UV, hipóteses de material e cópia ETPF de referência. |
 | Não validado | Geometria, shader, caimento, aplicação da estampa, rádio, fundos e reversão na versão alvo do jogo. |
 | Incompatível | Entrada ETPF direta no leitor SixNG examinado. Limitação específica desse leitor. |
-| Bloqueado | Integração real enquanto faltar interface autorizada e reversível para a camiseta no título e patch alvo. |
+| Em aberto | Integração real enquanto faltar interface autorizada e reversível para a camiseta no título e patch alvo. |
 
 [Matriz com evidências, revisões e sintomas](COMPATIBILITY_MATRIX.md) · [Dependências, alternativas e prompt da próxima sessão](REMAINING_BLOCKERS.md)
 

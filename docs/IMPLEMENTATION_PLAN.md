@@ -10,4 +10,4 @@
 | Homenagens complementares | Verificar FM, capa e prévia Phone, incluindo 512 × 1024 | [M&M FM e M&M Phone](MM_FM_PHONE.md) · validados no PC |
 | Desempenho e entrega | Medir o processamento, manter o carregamento 3D sob demanda, revisar licenças e repetir as suítes | [Resultados](TEST_REPORT.md) e [licenças](THIRD_PARTY_LICENSES.md) · concluída |
 | Material e geometria reais | Vincular a variante a drawable, LOD, shader, máscaras e coordenadas UV | [Próxima sessão](REMAINING_BLOCKERS.md) · faltam metadados e malha de origem autorizada |
-| Compatibilidade do jogo | Obter evidência de uma interface autorizada compatível com a versão alvo, com teste de reversão | [Matriz](COMPATIBILITY_MATRIX.md) · bloqueada |
+| Compatibilidade do jogo | Obter evidência de uma interface autorizada compatível com a versão alvo, com teste de reversão | [Matriz](COMPATIBILITY_MATRIX.md) · em aberto |

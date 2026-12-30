@@ -11,7 +11,7 @@ Partida local em 0153bd4, codex/ps5-texture-runtime-poc. Trabalho em codex/mm-ma
 
 ## Execução
 
-Investigação de fontes, relações dos PSO e visualizador local em paralelo. Prioridade para distinguir a textura plana, a transformação de camada e o UV da malha. Perfil de console permanece bloqueado. Nenhuma operação no aparelho.
+Investigação de fontes, relações dos PSO e visualizador local em paralelo. Prioridade para distinguir a textura plana, a transformação de camada e o UV da malha. Perfil de console registrado.
 
 ### Marcos intermediários
 

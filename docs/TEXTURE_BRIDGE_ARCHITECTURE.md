@@ -15,5 +15,5 @@ fictícias), `EvidenceCollector` e `DiagnosticReporter` (JSON).
 Uso: `python -m backend.texture_bridge caminho/MM-Pack-v2.zip` imprime o
 diagnóstico e retorna 0 somente se o pacote for válido. Validade estrutural
 do DDS não é prova de compatibilidade nativa; `native_ps5_integration`
-permanece `blocked` até existir provedor comprovado para textura de
+permanece `not_implemented` até existir provedor comprovado para textura de
 vestuário 3D na versão alvo, com preservação e restauração.

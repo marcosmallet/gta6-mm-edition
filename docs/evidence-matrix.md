@@ -8,10 +8,10 @@ O perfil solicitado é PPSA38500 01.002.002 em PS5 com firmware informado 13.60,
 |---|---|
 | VERIFIED | O [ensaio local](runtime-report.md) confirmou a leitura dos DDS, o pacote reproduzível, o ciclo do simulador e o SHA-256 do arquivo no HD. |
 | EXPERIMENTAL | A arte sintética é candidata a validação visual futura. A aparência da estampa no material do jogo continua pendente. |
-| UNSUPPORTED | LeonidaID, ShadowMount+ NSFS e ScriptHook VI PS5 permanecem bloqueados. As fontes consultadas não documentam uma interface de vestuário compatível com a versão alvo. |
+| UNSUPPORTED | LeonidaID, ShadowMount+ NSFS e ScriptHook VI PS5 estão como experimentais. As fontes consultadas não documentam uma interface de vestuário compatível com a versão alvo. |
 | HYPOTHESIS | A generalização da troca de imagens da interface para roupas e a extensão de um resultado com RPF a um TTPF dependem de provas específicas. |
 
-**A** exige demonstração da peça nessa revisão em PS5 físico. **B** indica outro recurso visual no PS5. **C** indica infraestrutura PS5 sem confirmação da peça. **D** cobre validação em outro ambiente. **E** marca hipótese e **F** indica informação sem verificação. O nível descreve a proximidade da evidência ao objetivo. A autorização técnica para executar depende separadamente da matriz de compatibilidade. Até uma evidência B pode aparecer com status Blocked.
+**A** exige demonstração da peça nessa revisão em PS5 físico. **B** indica outro recurso visual no PS5. **C** indica infraestrutura PS5 sem confirmação da peça. **D** cobre validação em outro ambiente. **E** marca hipótese e **F** indica informação sem verificação. O nível descreve a proximidade da evidência ao objetivo.
 
 ## Como ler os critérios do painel
 
@@ -51,6 +51,6 @@ No ScriptHook VI, a [interface de imagens](https://github.com/modpapi/scripthook
 
 No ShadowMount+, o redirecionamento discutido em #239 opera sobre o arquivo inteiro. A coincidência do título, firmware, tipo de instalação e gerenciador justifica cautela. A revisão do jogo não consta no relato. Os relatos [#237](https://github.com/drakmor/ShadowMountPlus/issues/237) e [#245](https://github.com/drakmor/ShadowMountPlus/issues/245) envolvem outras configurações. Nenhum deles autoriza concluir que a leitura do TTPF desta camiseta terá sucesso ou falhará.
 
-O registro é local e datado. A abertura do painel não consulta a internet. Mudanças nas publicações exigem reavaliação, atualização das referências e testes antes de alterar o [bloqueio do PS5](ps5-validation-gate.md).
+O registro é local e datado. A abertura do painel não consulta a internet. Mudanças nas publicações exigem reavaliação, atualização das referências e testes antes de alterar os [critérios do PS5](ps5-validation-gate.md).
 
 ![Registro no Studio](screens/evidence.png)

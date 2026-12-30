@@ -1,6 +1,6 @@
 # Resultado local da etapa de execução · 12/12/2026
 
-**Aprovado no PC. A visualização no PS5 permanece bloqueada.** A única arte usada foi M&M TEST 001. O teste se refere à Drip Drops Mascot branca. A [Vice City Contorno](MASK_912.md) pertence à investigação de outra máscara.
+**Aprovado no PC. A visualização no PS5 ainda não foi demonstrada.** A única arte usada foi M&M TEST 001. O teste se refere à Drip Drops Mascot branca. A [Vice City Contorno](MASK_912.md) pertence à investigação de outra máscara.
 
 ## Conferência dos arquivos no HD
 
@@ -30,7 +30,7 @@ O Studio agora exporta as entradas 1019 e 674 da origem para uma pasta temporár
 
 No [ensaio C++17](native-check.md), o Windows validou os três DDS e o pacote. O executável temporário Linux rodou no Ubuntu via WSL. A saída completa de 54 leituras (duas peças × três fases × nove níveis) coincidiu byte a byte com os 8.388.576 bytes esperados. SHA-256 da saída `39169276cb38f89aaa8da4ad16c096b20e5a7beeded9c652ad006229ffecad32`. O relatório local é `native-check.json`. O teste cobre os dados entregues a um consumidor local. Não inclui um carregador, plugin ou executável para o console.
 
-O diagnóstico JSON do painel registra os requisitos e as fontes de cada provedor. [LeonidaID, ShadowMount+ NSFS e ScriptHook VI PS5](evidence-matrix.md) permanecem bloqueados para PPSA38500 01.002.002. O suporte ao desenho de uma interface e a substituição de um material de roupa precisam de evidências distintas.
+O diagnóstico JSON do painel registra os requisitos e as fontes de cada provedor. [LeonidaID, ShadowMount+ NSFS e ScriptHook VI PS5](evidence-matrix.md) estão como experimentais para PPSA38500 01.002.002. O suporte ao desenho de uma interface e a substituição de um material de roupa precisam de evidências distintas.
 
 ## Reprodução e testes
 

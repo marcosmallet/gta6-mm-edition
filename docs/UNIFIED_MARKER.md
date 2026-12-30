@@ -13,4 +13,4 @@ Arnês de 128 combinações (8 transformações × canais direto/cinza/máscara 
 
 - Sessão: `ready_for_review`; melhor combinação `identity` + `slot4_direct_rgb` + `alpha_blend_srgb` (RMSE 0.448, margem 1.18, ambiguidade de família: true).
 
-Uma observação autorizada futura precisa de uma troca de textura e uma foto com quadrilátero geométrico, em vez de três marcadores — e nenhuma dimensão é assumida para classificar as outras. Até lá, hipóteses seguem E e a integração nativa, bloqueada.
+Uma observação autorizada futura precisa de uma troca de textura e uma foto com quadrilátero geométrico, em vez de três marcadores — e nenhuma dimensão é assumida para classificar as outras. Até lá, hipóteses seguem E e a integração nativa ainda não implementada.
